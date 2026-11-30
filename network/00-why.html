@@ -35,6 +35,7 @@
   .step p { margin: 6px 0; }
   .step .bad-t { color: var(--bad); font-weight: 700; } .step .ok-t { color: var(--ok); font-weight: 700; }
   .step .ship { font-size: 14px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 8px; }
+  .step .tip { font-size: 14px; margin-top: 8px; } .step .tip summary { cursor: pointer; color: var(--link); }
   .step svg { width: 100%; height: auto; display: block; background: var(--sea); border-radius: 10px; }
   .tog { display: flex; gap: 6px; margin-top: 8px; }
   button { font: inherit; font-size: 14px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); cursor: pointer; }
@@ -244,12 +245,18 @@
       bad: '집 안끼리는 되는데 <b>인터넷(집 밖)</b>에는 못 나간다.',
       ok: '전봇대 → <b>벽 속 단자함의 모뎀</b> → 벽 선 → 공유기 <b>WAN</b> 구멍. 이제 공유기가 집 안 기계들의 인터넷 길을 열어 준다.',
       ship: '배에서는: LTE · 스타링크 <b>모뎀</b> → 이중화 라우터 <b>WAN</b>. (<a href="02-network-gear.html">02</a> 의 전봇대 그림)',
+      tip: ['💡 전봇대는 무슨 일을 하나?',
+        '전봇대는 <b>선을 걸어 두는 기둥</b>일 뿐이다. 전기도 데이터도 전봇대가 만들거나 보내지 않는다. 기둥 하나에 여러 회사의 선이 <b>층층이</b> 걸려 있다.'
+        + '<br>· <b>맨 위 전기선</b>: 발전소 → 변전소 → 집 콘센트 (한전)'
+        + '<br>· <b>아래 통신선</b>: 통신사(KT · SK) 건물 → 집 <b>모뎀</b> (인터넷 · 전화 · TV)'
+        + '<br>그림의 초록 선은 이 <b>통신선</b>이다. 센 전기 옆이면 통신에 잡음이 생겨서 위아래로 떨어뜨려 건다.'
+        + '<br><b>땅속</b>도 똑같다. 아파트 · 신도시 · 큰길 밑에는 전기선 관과 통신선 관이 <b>따로</b> 묻혀 있다. 길에 보이는 "한전" · "KT" 맨홀 뚜껑이 그 입구다. 길이 위(전봇대)냐 아래(땅속 관)냐만 다르고, 오는 선은 같다.'],
       svg: (ok) => {
         let g = house(120, 40, 190, 120, '우리 집') + router(214, 100) + pc(240, 54, 'PC');
         g += ln('M249 100 V98', B, 2);
         if (!ok) return cloud(54, 66, '인터넷') + g + ln('M84 80 L120 104', R, 2.5, '4 3') + big(98, 112, '✕', R) + tag(70, 150, '밖으로 못 나감', R);
         g = cloud(54, 46, '인터넷') + `<path d="M40 74 V158 M26 84 H54" stroke="var(--text)" stroke-width="3" fill="none"/>` + g;
-        g += ln('M54 84 C 100 84, 110 116, 132 116', G, 3) + box(132, 104, 46, 26, '모뎀', '', true) + ln('M178 117 H208', B, 3);
+        g += ln('M54 84 C 100 84, 110 116, 132 116', G, 3) + tag(86, 82, '통신선', G) + box(132, 104, 46, 26, '모뎀', '', true) + ln('M178 117 H208', B, 3);
         g += `<rect x="207" y="110" width="9" height="9" fill="var(--accent2)"/>` + tag(155, 148, '벽 속', 'var(--muted)') + tag(214, 148, 'WAN', 'var(--accent2)');
         return g;
       } },
@@ -307,7 +314,8 @@
       <div>
         <h3><span class="n">${i + 1}</span>${s.t} <span class="${s.q}" style="font-size:14px">${s.qt}</span></h3>
         <p id="tx${i}"></p>
-        <p class="ship">${s.ship}</p>
+        <p class="ship">${s.ship}</p>${s.tip ? `
+        <details class="tip"><summary>${s.tip[0]}</summary><p>${s.tip[1]}</p></details>` : ''}
       </div>
     </div>`).join('');
   STEPS.forEach((s, i) => {
