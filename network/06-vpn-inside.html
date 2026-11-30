@@ -3,33 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VPN 은 어떻게 가능한가 — 패킷 · 자물쇠 · 열쇠 · 가방 · 노트북 안</title>
+<title>VPN 속 들여다보기 — 잠근다는 게 실제로 뭐야?</title>
 <style>
   :root {
     --bg: #fafaf8; --card: #ffffff; --text: #1f1f1d; --muted: #6b6a65; --line: #d8d6ce;
     --link: #185FA5; --accent: #D85A30; --accent2: #BA7517; --ok: #1D9E75; --bad: #d63b3b; --chip-on: #fbe9e2;
-    --sea: #eef3f7; --wall: #8a877e; --room: #f4f1e8; --road: #b9b6ad; --paper: #fffdf5; --env: #e9eef7;
-    --skin: #f2c9a0; --sleeve: #7f9cc0; --spy: #8a6fb0; --bag: #6b4a2e; --gold: #d9a21b; --https: #2f6fb0;
-    --head: #fdf0c8; --scr: #e6e1f2;
+    --sea: #eef3f7; --wall: #8a877e; --room: #f4f1e8; --road: #b9b6ad; --paper: #fffdf5; --box: #d9b382; --label: #fff3a8;
+    --skin: #f2c9a0; --sleeve: #7f9cc0; --spy: #8a6fb0; --bag: #6b4a2e; --gold: #d9a21b; --https: #2f6fb0; --scr: #e6e1f2;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #1c1c1a; --card: #262624; --text: #ecebe6; --muted: #a8a69e; --line: #44443f;
       --link: #85B7EB; --chip-on: #4a2c22; --ok: #4cc79e; --bad: #ef6b6b; --sea: #22303b; --wall: #77746c; --room: #302f2b;
-      --road: #55534d; --paper: #3a3830; --env: #2e3a4c; --skin: #c99a72; --sleeve: #5a7090; --spy: #8f7ab8; --bag: #8a6240; --https: #7fb0e0;
-      --head: #4a4224; --scr: #3b3550; }
+      --road: #55534d; --paper: #3a3830; --box: #8a6a44; --label: #5a5228; --skin: #c99a72; --sleeve: #5a7090; --spy: #8f7ab8; --bag: #8a6240; --https: #7fb0e0; --scr: #3b3550; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 "Pretendard", "Malgun Gothic", system-ui, sans-serif; }
   main { max-width: 860px; margin: 0 auto; padding: 32px 16px 48px; }
   h1 { font-size: 24px; font-weight: 600; margin: 0 0 4px; }
   h2 { font-size: 19px; font-weight: 600; margin: 44px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); }
-  h3 { font-size: 16px; margin: 20px 0 4px; }
   .lead { color: var(--muted); margin: 0 0 16px; }
-  .q { display: inline-block; background: var(--chip-on); border-radius: 8px; padding: 2px 10px; font-weight: 600; margin-bottom: 6px; }
+  .sum { background: var(--card); border: 2px solid var(--ok); border-radius: 12px; padding: 12px 16px; font-size: 16px; margin: 0 0 20px; }
+  .sum b { color: var(--ok); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 10px; }
-  .map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 8px; }
-  .map a { display: block; background: var(--card); border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; text-decoration: none; color: var(--text); font-size: 14px; }
-  .map a b { display: block; font-size: 16px; color: var(--accent); }
+  .comic { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .panel { background: var(--card); border: 2px solid var(--text); border-radius: 6px; padding: 6px; }
+  .panel svg { width: 100%; height: auto; display: block; background: var(--sea); border-radius: 3px; }
+  .panel p { margin: 6px 4px 2px; font-size: 15px; }
+  .panel p b { color: var(--accent); }
   .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
   .buttons .cap { font-size: 15px; color: var(--muted); margin-right: 4px; }
   button { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); cursor: pointer; }
@@ -38,8 +38,8 @@
   .controls { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 14px; align-items: center; margin-top: 10px; font-size: 15px; color: var(--muted); }
   .controls output { min-width: 40px; color: var(--text); font-weight: 700; }
   .say { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--bg); border-radius: 0 8px 8px 0; }
-  .biz { font-size: 15px; border-left: 3px solid var(--accent2); padding: 6px 12px; margin: 10px 0 0; background: var(--card); border-radius: 0 8px 8px 0; }
-  .biz b:first-child { color: var(--accent2); }
+  .real { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .real span { display: inline-block; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; margin-right: 4px; }
   table { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 8px; }
   th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
   th { color: var(--muted); font-weight: 500; }
@@ -53,7 +53,7 @@
   .fig svg { width: 100%; height: auto; display: block; background: var(--sea); border-radius: 10px; }
   .fig-hint { display: none; }
   @media (max-width: 640px) {
-    .map { grid-template-columns: 1fr 1fr; }
+    .comic { grid-template-columns: 1fr; }
     .fig svg { min-width: 600px; }
     .fig-hint { display: block; font-size: 13px; color: var(--muted); text-align: center; margin: 4px 0 0; }
     .controls { grid-template-columns: 1fr auto; } .controls label { grid-column: 1 / -1; }
@@ -63,225 +63,231 @@
 </head>
 <body>
 <main>
-  <p class="note"><a href="index.html">← 네트워크 목록</a> · 앞 장: <a href="05-vpn.html">05 VPN — 엽서 · 봉투 · 금고 가방</a></p>
-  <h1>🔧 VPN 은 어떻게 가능한가</h1>
-  <p class="lead"><a href="05-vpn.html">05</a>에서 "금고 가방"이라고 부른 것의 속을 연다. 네 가지를 차례로 쌓으면 <b>"공유기에 닿기 전에 잠긴다"</b>와 <b>"같은 망처럼 된다"</b>가 둘 다 풀린다.</p>
-  <div class="map">
-    <a href="#c1"><b>① 패킷</b>편지 한 장에 주소 · 내용</a>
-    <a href="#c2"><b>② 자물쇠 · 열쇠</b>뒤섞기, 열쇠 나누기</a>
-    <a href="#c3"><b>③ 가방</b>편지를 편지 안에 (캡슐화)</a>
-    <a href="#c4"><b>④ 노트북 안</b>가상 랜카드 · 사원증</a>
-  </div>
+  <p class="note"><a href="index.html">← 네트워크 목록</a> · 앞 장: <a href="05-vpn.html">05 VPN — 누가 엿듣고, 누가 잠그고, 어디까지 지키나</a></p>
+  <h1>🔧 VPN 속 들여다보기 — 잠근다는 게 실제로 뭐야?</h1>
+  <p class="lead"><a href="05-vpn.html">05</a>를 먼저 보세요. 05만 이해되면 충분하다. 이 장은 "잠근다는 게 실제로 뭐야?"가 궁금할 때 본다. 데이터를 <b>택배 상자</b>로 보고 하나씩 연다.</p>
+  <div class="sum">한 줄 요약 — 데이터는 <b>송장 붙은 택배</b>다. 잠금 = 물건을 <b>열쇠 숫자대로 뒤섞기</b>. 열쇠는 <b>물감 섞기</b>로 몰래 나눈다. VPN 가방 = <b>택배를 통째로 잠그고 새 송장</b>을 붙인 것. 이 일은 <b>노트북 안에서</b>, 와이파이로 나가기 전에 한다.</div>
 
-  <!-- ① 패킷 -->
-  <h2 id="c1">① 패킷 — 편지 한 장에 주소와 내용</h2>
-  <p class="q">질문: 패킷이 뭐야? 편지 한 장에 주소와 내용이 어떻게 들어 있어?</p>
-  <p>인터넷으로 가는 모든 것은 <b>작은 편지(패킷)</b>로 잘려서 간다. 편지 한 장은 <b>머리(헤더)</b>와 <b>몸(내용)</b>으로 되어 있다. 길(공유기 · 통신사)은 <b>머리만 읽고</b> 다음 길로 넘긴다.</p>
+  <h2 style="border-top:0;margin-top:8px;padding-top:0">0. 네 컷으로 보기</h2>
+  <div class="comic" id="comic"></div>
+
+  <h2>1. 데이터는 어떤 모양으로 가?</h2>
+  <p><b>송장 붙은 택배 상자</b>다. 송장에는 받는 곳 · 보내는 곳 · 번호, 상자 안에는 진짜 내용. 배달부(공유기 · 통신사)는 <b>송장만 보고</b> 나른다.</p>
   <div class="card">
-    <div class="fig"><svg viewBox="0 0 780 260" role="img" aria-labelledby="t1 d1"><title id="t1">패킷 한 장의 머리와 몸</title><desc id="d1">패킷 한 장은 보내는 곳 · 받는 곳 · 번호가 적힌 머리와 내용이 담긴 몸으로 되어 있다. https 면 몸만 뒤섞이고 머리는 그대로 보인다. 큰 사진은 번호 붙은 여러 장으로 잘려 섞여 가도 번호로 다시 맞춘다.</desc><g id="g1"></g></svg></div>
+    <div class="fig"><svg viewBox="0 0 780 240" role="img" aria-labelledby="t1 d1"><title id="t1">데이터 = 송장 붙은 택배</title><desc id="d1">택배 상자 하나에 송장과 안의 물건. 배달부는 송장만 보고 나른다. 큰 사진은 번호 붙은 상자 여러 개로 나뉘어 섞여 도착해도 번호대로 다시 맞춘다.</desc><g id="g1"></g></svg></div>
     <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
-    <div class="buttons"><span class="cap">보기</span><button id="p0" aria-pressed="true">한 장 뜯어보기</button><button id="p1" aria-pressed="false">https 로 보내면</button><button id="p2" aria-pressed="false">큰 사진은 여러 장</button></div>
+    <div class="buttons"><span class="cap">보기</span><button id="a0" aria-pressed="true">📦 택배 하나</button><button id="a1" aria-pressed="false">🚚 배달부가 보는 곳</button><button id="a2" aria-pressed="false">🖼 큰 사진은 여러 상자</button></div>
     <p class="say" id="say1"></p>
+    <p class="real">진짜 이름: <span>택배 = 패킷</span><span>송장 = 헤더</span><span>안의 물건 = 데이터</span></p>
   </div>
-  <p class="biz"><b>회사로 말하면</b> — 사내 우편 봉투의 <b>겉 칸</b>(보내는 부서 · 받는 부서)이 머리, <b>안의 서류</b>가 몸. 우편실은 겉 칸만 보고 나른다.</p>
 
-  <!-- ② 자물쇠 · 열쇠 -->
-  <h2 id="c2">② 자물쇠와 열쇠 — 뒤섞기, 그리고 열쇠 나누기</h2>
-  <p class="q">질문: 암호화는 어떻게 열쇠 없는 사람이 못 열게 해? 열쇠는 처음에 어떻게 나눠 가져?</p>
-  <h3>2-1. 자물쇠 = 열쇠 숫자로 글자 뒤섞기</h3>
-  <p>"잠근다"는 건 상자가 아니라 <b>글자를 열쇠 숫자대로 뒤섞는 것</b>이다. 같은 열쇠로 거꾸로 돌리면 원래 글자가 나온다. 아래는 아주 단순한 뒤섞기(글자를 열쇠만큼 밀기)다.</p>
+  <h2>2. "잠근다"는 게 실제로 뭐야?</h2>
+  <p>자물쇠가 있는 게 아니다. 안의 글자를 <b>정해진 숫자만큼 밀어서</b> 뒤섞는 것이다. 숫자(열쇠)를 아는 사람만 거꾸로 밀어 되돌린다.</p>
   <div class="card">
-    <div class="fig"><svg viewBox="0 0 780 230" role="img" aria-labelledby="t2 d2"><title id="t2">열쇠 숫자로 글자를 뒤섞고, 짐작한 열쇠로 풀어 보기</title><desc id="d2">위 줄 원래 글자 HELLO, 열쇠만큼 밀어 뒤섞은 글자, 아래 줄은 해커가 짐작한 열쇠로 되돌린 글자. 열쇠가 맞으면 HELLO, 틀리면 엉뚱한 글자.</desc><g id="g2"></g></svg></div>
+    <div class="fig"><svg viewBox="0 0 780 260" role="img" aria-labelledby="t2 d2"><title id="t2">글자를 열쇠 숫자만큼 밀어 뒤섞기</title><desc id="d2">HELLO 의 글자를 열쇠 숫자만큼 알파벳 뒤로 민다. H 가 몇 칸 밀려 다른 글자가 되는 과정을 작은 줄로 보여 준다. 해커가 틀린 숫자로 되돌리면 엉뚱한 글자, 맞는 숫자면 HELLO.</desc><g id="g2"></g></svg></div>
     <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
-    <div class="controls">
-      <label for="kR">🔑 내 열쇠 (나와 통로 끝만 앎)</label><input type="range" id="kR" min="1" max="25" value="3"><output id="kV">3</output>
-      <label for="gR">👀 해커가 짐작한 열쇠</label><input type="range" id="gR" min="1" max="25" value="10"><output id="gV">10</output>
-    </div>
+    <div class="controls"><label for="kR">🔑 열쇠 숫자 (나와 상대만 앎)</label><input type="range" id="kR" min="1" max="9" value="3"><output id="kV">3</output></div>
+    <div class="buttons"><span class="cap">해커가 풀어 보기</span><button id="h0" aria-pressed="true">👀 아무 숫자나 넣기</button><button id="h1" aria-pressed="false">🔑 맞는 숫자를 안다면</button></div>
     <p class="say" id="say2"></p>
+    <p class="real">진짜 이름: <span>뒤섞기 = 암호화</span><span>되돌리기 = 복호화</span><span>숫자 = 키(열쇠)</span></p>
   </div>
 
-  <h3>2-2. 열쇠 나누기 = 물감 섞기</h3>
-  <p>그런데 처음 보는 사이(나 ↔ 통로 끝)가 열쇠를 어떻게 나눠 가질까? 길로 열쇠를 보내면 해커도 본다. 답: <b>열쇠 자체는 안 보내고, 섞은 물감만 보낸다.</b> 섞은 물감은 다시 나눌 수 없다는 점을 쓴다.</p>
+  <h2>3. 열쇠 숫자는 어떻게 몰래 나눠 가져?</h2>
+  <p>처음 만난 나와 상대가 열쇠를 정해야 하는데, 길로 말하면 해커도 듣는다. 그래서 <b>열쇠는 안 보내고 섞은 물감만</b> 보낸다. <b>섞은 물감은 다시 나눌 수 없다</b> — 이게 전부다.</p>
   <div class="card">
-    <div class="fig"><svg viewBox="0 0 780 280" role="img" aria-labelledby="t3 d3"><title id="t3">물감 섞기로 열쇠 나누기 네 단계</title><desc id="d3">1 공개 색 노랑을 정한다. 2 나는 비밀 빨강, 통로 끝은 비밀 파랑을 노랑에 섞어 주황과 초록을 만든다. 3 주황과 초록만 길로 바꾼다, 해커는 노랑 주황 초록을 본다. 4 받은 색에 자기 비밀 색을 섞으면 둘 다 같은 갈색이 된다, 이것이 열쇠다. 해커는 비밀 색이 없어 갈색을 못 만든다.</desc><g id="g3"></g></svg></div>
+    <div class="fig"><svg viewBox="0 0 780 280" role="img" aria-labelledby="t3 d3"><title id="t3">물감 섞기로 열쇠 나누기</title><desc id="d3">1 공개 노랑. 2 나는 비밀 빨강, 상대는 비밀 파랑을 섞어 주황과 초록. 3 주황과 초록만 교환, 해커는 노랑 주황 초록을 본다. 4 받은 색에 자기 비밀 색을 섞으면 둘 다 같은 갈색 = 열쇠. 해커는 못 만든다.</desc><g id="g3"></g></svg></div>
     <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
-    <div class="buttons"><span class="cap">단계</span><button id="m0" aria-pressed="true">1 공개 색</button><button id="m1" aria-pressed="false">2 비밀 색 섞기</button><button id="m2" aria-pressed="false">3 섞은 색 바꾸기</button><button id="m3" aria-pressed="false">4 같은 갈색 = 열쇠</button></div>
+    <div class="buttons"><span class="cap">단계</span><button id="m0" aria-pressed="true">1 공개 노랑</button><button id="m1" aria-pressed="false">2 비밀 색 섞기</button><button id="m2" aria-pressed="false">3 섞은 색만 교환</button><button id="m3" aria-pressed="false">4 같은 갈색 = 열쇠</button></div>
     <p class="say" id="say3"></p>
+    <p class="real">진짜 이름: <span>물감 섞기 = 키 교환 (디피-헬만)</span> · https 도 VPN 도 접속하는 첫 순간에 이걸 한다.</p>
   </div>
-  <p class="biz"><b>회사로 말하면</b> — 출장 직원과 본사 우편실이 <b>금고 비밀번호를 전화로 불러 주지 않고도</b> 같은 비밀번호를 갖게 되는 방법. 통화를 엿들은 사람은 반쯤 섞인 숫자만 들어서 못 만든다.</p>
 
-  <!-- ③ 가방 -->
-  <h2 id="c3">③ 가방 — 편지를 통째로 다른 편지 안에 (캡슐화)</h2>
-  <p class="q">질문: 편지를 통째로 다른 편지 안에 넣는다는 게 실제로 어떻게 돼?</p>
-  <p><b>①의 패킷</b>(머리 + 몸)을 통째로 <b>②의 열쇠</b>로 뒤섞고, 그 앞에 <b>새 머리</b>를 붙인다. 이게 05 의 "금고 가방"의 정체다. 새 머리의 받는 곳 = <b>통로 끝</b>.</p>
+  <h2>4. VPN 가방은 실제로 뭐야?</h2>
+  <p><b>택배를 통째로</b>(송장까지) 뒤섞어 잠그고, 그 위에 <b>새 송장</b>을 붙인 것. 새 송장의 받는 곳 = 통로 끝. 배달부는 새 송장만 본다.</p>
   <div class="card">
-    <div class="fig"><svg viewBox="0 0 780 270" role="img" aria-labelledby="t4 d4"><title id="t4">패킷을 잠그고 겉 머리를 붙이고, 통로 끝에서 벗기는 네 단계</title><desc id="d4">1 원래 패킷: 보내는 곳 10.8.0.2, 받는 곳 192.168.0.73. 2 머리와 몸을 통째로 갈색 열쇠로 뒤섞는다. 3 앞에 겉 머리를 붙인다: 받는 곳 통로 끝 203.0.113.24 창구 51820. 길에서는 겉 머리만 읽힌다. 4 통로 끝이 겉 머리를 떼고 갈색 열쇠로 풀어 원래 패킷을 사내 서버로 보낸다.</desc><g id="g4"></g></svg></div>
+    <div class="fig"><svg viewBox="0 0 780 250" role="img" aria-labelledby="t4 d4"><title id="t4">택배를 통째로 잠그고 새 송장 붙이기</title><desc id="d4">1 원래 택배, 송장: 사내 서버. 2 송장까지 통째로 뒤섞어 금고에 넣는다. 3 금고에 새 송장: 통로 끝. 배달부는 새 송장만 읽는다. 4 통로 끝이 새 송장을 떼고 갈색 열쇠로 열어 원래 택배를 사내 서버로.</desc><g id="g4"></g></svg></div>
     <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
-    <div class="buttons"><span class="cap">단계</span><button id="e0" aria-pressed="true">1 원래 편지</button><button id="e1" aria-pressed="false">2 통째로 잠금</button><button id="e2" aria-pressed="false">3 겉 머리 붙이기</button><button id="e3" aria-pressed="false">4 통로 끝에서 벗기기</button></div>
+    <div class="buttons"><span class="cap">단계</span><button id="e0" aria-pressed="true">1 원래 택배</button><button id="e1" aria-pressed="false">2 통째로 잠금</button><button id="e2" aria-pressed="false">3 새 송장 붙이기</button><button id="e3" aria-pressed="false">4 통로 끝에서 꺼내기</button></div>
     <p class="say" id="say4"></p>
+    <p class="real">진짜 이름: <span>택배째 잠그고 새 송장 = 캡슐화 · 터널</span></p>
   </div>
-  <p class="biz"><b>회사로 말하면</b> — 사내 우편 봉투(받는 부서: 사내 서버)를 금고 가방에 넣고, 가방에 <b>퀵 송장</b>(받는 곳: 본사 우편실)을 붙인다. 퀵은 송장만 읽는다.</p>
 
-  <!-- ④ 노트북 안 -->
-  <h2 id="c4">④ 노트북 안 — 가상 랜카드와 사원증</h2>
-  <p class="q">질문: VPN 을 켜면 내 노트북 안에 무엇이 생겨? 가상 랜카드랑 안쪽 번호는 어떻게 받아?</p>
-  <p>VPN 을 켜면 노트북 안에 <b>가짜 랜 구멍(가상 랜카드)</b>이 하나 생긴다. 앱이 보낸 편지는 진짜 와이파이로 가기 전에 이 가짜 구멍으로 빠지고, 거기서 VPN 프로그램이 ③을 한다. 그래서 <b>전파로 나가기 전에 이미 가방</b>이다.</p>
+  <h2>5. 노트북 안에서 언제 잠겨?</h2>
+  <p>VPN 을 켜면 노트북 안에 <b>VPN 전용 우편함</b>이 하나 생긴다. 앱이 보낸 택배는 여기로 빠지고, <b>비서(VPN 프로그램)</b>가 4번을 해서 와이파이로 넘긴다. 그래서 <b>와이파이로 나가기 전에 이미 가방</b>이다.</p>
   <div class="card">
-    <div class="fig"><svg viewBox="0 0 780 300" role="img" aria-labelledby="t5 d5"><title id="t5">노트북 안에서 편지가 가는 길: VPN 끔, 켬, 접속하는 순간</title><desc id="d5">노트북 안에 앱, 경로 안내판, 와이파이 카드. VPN 을 켜면 가상 랜카드와 VPN 프로그램이 생긴다. 끄면 앱 → 안내판 → 와이파이 카드로 봉투가 나간다. 켜면 앱 → 안내판 → 가상 랜카드 → VPN 프로그램이 잠그고 겉 머리를 붙여 → 와이파이 카드로 가방이 나간다. 접속하는 순간 통로 끝과 열쇠를 나누고, 통로 끝이 사원증 번호 10.8.0.2 를 준다.</desc><g id="g5"></g></svg></div>
+    <div class="fig"><svg viewBox="0 0 780 270" role="img" aria-labelledby="t5 d5"><title id="t5">노트북 안: VPN 끔과 켬</title><desc id="d5">VPN 끔: 앱 → 와이파이 우편함 → 밖으로 택배. VPN 켬: 앱 → VPN 전용 우편함 → 비서가 잠그고 새 송장 → 와이파이 우편함 → 밖으로 가방.</desc><g id="g5"></g></svg></div>
     <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
-    <div class="buttons"><span class="cap">보기</span><button id="n0" aria-pressed="true">VPN 끔</button><button id="n1" aria-pressed="false">접속하는 순간 (사원증)</button><button id="n2" aria-pressed="false">VPN 켬</button></div>
+    <div class="buttons"><span class="cap">VPN</span><button id="n0" aria-pressed="true">끔</button><button id="n1" aria-pressed="false">켬</button></div>
     <p class="say" id="say5"></p>
+    <p class="real">진짜 이름: <span>VPN 전용 우편함 = 가상 랜카드</span><span>비서 = VPN 프로그램</span><span>와이파이 우편함 = 무선 랜카드</span></p>
   </div>
-  <p class="biz"><b>회사로 말하면</b> — VPN 을 켜면 내 책상에 <b>본사 직통 우편함</b>(가상 랜카드)이 하나 생긴다. 거기 넣은 서류는 비서(VPN 프로그램)가 금고 가방에 담아 퀵에 넘긴다. 처음 연결할 때 본사가 <b>사원증 번호</b>를 내준다 — 그래서 본사 안에서는 나를 "사내 직원 10.8.0.2"로 안다.</p>
 
-  <!-- 정리 -->
-  <h2>정리 — 05 의 말과 이어 보기</h2>
+  <h2>6. 정리</h2>
   <table>
-    <tr><th>05 에서 부른 이름</th><th>실제 이름</th><th>여기서 본 곳</th></tr>
-    <tr><td>📮 편지 · 엽서</td><td>패킷 (머리 + 몸)</td><td>①</td></tr>
-    <tr><td>🔒 자물쇠</td><td>암호화 (열쇠로 뒤섞기)</td><td>② 2-1</td></tr>
-    <tr><td>🔑 나와 통로 끝만 가진 열쇠</td><td>키 교환 (물감 섞기)</td><td>② 2-2</td></tr>
-    <tr><td>💼 금고 가방, 겉 송장</td><td>캡슐화 · 터널, 바깥 헤더</td><td>③</td></tr>
-    <tr><td>"공유기 전에 이미 잠김"</td><td>가상 랜카드 + VPN 프로그램</td><td>④</td></tr>
-    <tr><td>"같은 망처럼" · 사원증</td><td>통로 끝이 준 안쪽 주소</td><td>④</td></tr>
+    <tr><th>질문</th><th>쉬운 말</th><th>진짜 이름</th></tr>
+    <tr><td>데이터는 어떤 모양?</td><td>송장 붙은 택배</td><td>패킷 · 헤더</td></tr>
+    <tr><td>잠근다는 게 뭐야?</td><td>열쇠 숫자만큼 글자 밀기</td><td>암호화</td></tr>
+    <tr><td>열쇠는 어떻게 나눠?</td><td>물감 섞기 — 섞은 건 못 나눈다</td><td>키 교환</td></tr>
+    <tr><td>VPN 가방은?</td><td>택배째 잠그고 새 송장</td><td>캡슐화 · 터널</td></tr>
+    <tr><td>언제 잠겨?</td><td>노트북 안 VPN 우편함 → 비서 → 와이파이</td><td>가상 랜카드</td></tr>
   </table>
-  <p>그래서 질문 두 개에 대한 답:</p>
-  <ul>
-    <li><b>내 기기에 달면 의미가 있나?</b> — 있다. ④에서 보듯 편지는 노트북 안에서 가방이 된 뒤 전파로 나간다. 카페 공유기와 같은 와이파이의 다른 기기는 <b>가방만</b> 본다.</li>
-    <li><b>보호만 하나?</b> — 아니다. ④의 <b>사원증</b> 덕에 통로 끝의 네트워크 안 사람처럼 된다. 배 ↔ 관제실 VPN 은 이쪽이 목적이다.</li>
-  </ul>
 
-  <div class="check"><b>확인할 것 · 그림을 위해 단순하게 한 것</b>
-    <br>· 2-1 의 "글자 밀기"는 설명용이다. 실제 VPN 은 AES · ChaCha20 같은 훨씬 복잡한 뒤섞기를 쓰고, 열쇠 가짓수가 2<sup>256</sup> 정도라 하나씩 다 해 보는 건 불가능하다고 본다.
-    <br>· 2-2 의 물감 섞기는 <b>디피-헬만 키 교환</b>을 설명할 때 흔히 쓰는 비유다. 실제로는 물감 대신 "한쪽으로는 쉽고 거꾸로는 어려운" 수학 계산을 쓴다.
-    <br>· 주소(10.8.0.2 · 192.168.0.73 · 203.0.113.24)와 창구 51820 은 <b>예시 값</b>이다. 51820 은 WireGuard 라는 VPN 의 흔한 기본 창구 번호다.
-    <br>· ④의 "통로 끝 주소만 와이파이로, 나머지는 가상 랜카드로"는 흔한 설정의 한 예다. 회사 주소만 통로로 보내는 설정도 있다. 우리 배의 실제 설정은 군산에서 확인할 것.
+  <div class="check"><b>그림을 위해 단순하게 한 것</b>
+    <br>· 글자 밀기는 설명용이다. 실제는 훨씬 복잡하게 섞고(AES · ChaCha20), 열쇠 가짓수가 2<sup>256</sup> 정도라 다 넣어 보는 건 불가능하다.
+    <br>· 물감 섞기는 키 교환을 설명할 때 흔히 쓰는 비유다. 실제로는 "한쪽으로는 쉽고 거꾸로는 어려운" 수학 계산을 쓴다.
+    <br>· 주소(192.168.0.73 · 203.0.113.24)는 예시 값이다.
   </div>
   <p class="note">설명을 돕기 위한 단순한 그림이다. 그림 속 주소 · 숫자 · 글자는 그림용이다.</p>
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
-  const G = 'var(--ok)', R = 'var(--bad)', M = 'var(--muted)', H = 'var(--https)', A = 'var(--accent)', B = 'var(--accent2)';
+  const G = 'var(--ok)', R = 'var(--bad)', M = 'var(--muted)', H = 'var(--https)', B = 'var(--accent2)', A = 'var(--accent)';
+  const press = (ids, k) => ids.forEach((id, i) => $(id).setAttribute('aria-pressed', i === k));
 
   // ── 부품 (좌표는 그림용) ──
-  const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 11}" font-weight="${o.w || 700}" fill="${o.c || 'var(--text)'}" style="paint-order:stroke;stroke:${o.bg || 'var(--sea)'};stroke-width:3px"${o.mono ? ' font-family="Consolas, monospace"' : ''}>${t}</text>`;
+  const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 11}" font-weight="${o.w || 700}" fill="${o.c || 'var(--text)'}" style="paint-order:stroke;stroke:${o.bg || 'var(--sea)'};stroke-width:3px">${t}</text>`;
   const ln = (d, c, w = 2, dash = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
-  const arrow = (x1, y1, x2, y2, c) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 8; return ln(`M${x1} ${y1} L${x2} ${y2}`, c, 2.5) + `<path d="M${x2 - h * Math.cos(a - .5)} ${y2 - h * Math.sin(a - .5)} L${x2} ${y2} L${x2 - h * Math.cos(a + .5)} ${y2 - h * Math.sin(a + .5)}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`; };
+  const arrow = (x1, y1, x2, y2, c) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 9; return ln(`M${x1} ${y1} L${x2} ${y2}`, c, 2.5) + `<path d="M${x2 - h * Math.cos(a - .5)} ${y2 - h * Math.sin(a - .5)} L${x2} ${y2} L${x2 - h * Math.cos(a + .5)} ${y2 - h * Math.sin(a + .5)}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`; };
   const rect = (x, y, w, h, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r ?? 6}" fill="${o.f || 'var(--card)'}" stroke="${o.c || 'var(--text)'}" stroke-width="${o.w || 1.5}"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.op ? ` opacity="${o.op}"` : ''}/>`;
   const person = (x, y, c, o = {}) => {
-    let g = `<path d="M${x - 5} ${y} L${x - 4} ${y - 14} M${x + 5} ${y} L${x + 4} ${y - 14}" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>`;
+    let g = `<g${o.op ? ` opacity="${o.op}"` : ''}><path d="M${x - 5} ${y} L${x - 4} ${y - 14} M${x + 5} ${y} L${x + 4} ${y - 14}" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>`;
     g += `<rect x="${x - 11}" y="${y - 38}" width="22" height="26" rx="8" fill="${c}" stroke="var(--text)" stroke-width="1.5"/><circle cx="${x}" cy="${y - 48}" r="10" fill="var(--skin)" stroke="var(--text)" stroke-width="1.5"/>`;
     if (o.spy) g += `<circle cx="${x - 4}" cy="${y - 49}" r="3" fill="#fff" stroke="var(--text)"/><circle cx="${x + 4}" cy="${y - 49}" r="3" fill="#fff" stroke="var(--text)"/><circle cx="${x - 5}" cy="${y - 49}" r="1.4" fill="#111"/><circle cx="${x + 3}" cy="${y - 49}" r="1.4" fill="#111"/>`;
     else g += `<circle cx="${x - 3}" cy="${y - 49}" r="1.3" fill="#111"/><circle cx="${x + 3}" cy="${y - 49}" r="1.3" fill="#111"/><path d="M${x - 3} ${y - 44} Q${x} ${y - 42} ${x + 3} ${y - 44}" stroke="#111" fill="none"/>`;
-    return g;
+    if (o.cap) g += `<path d="M${x - 11} ${y - 54} Q${x} ${y - 66} ${x + 11} ${y - 54} Z" fill="${o.cap}" stroke="var(--text)"/>`;
+    return g + '</g>';
   };
   const laptop = (x, y) => `<rect x="${x}" y="${y - 22}" width="32" height="20" rx="2" fill="var(--card)" stroke="var(--text)" stroke-width="1.5"/><rect x="${x - 4}" y="${y - 2}" width="40" height="4" rx="1" fill="var(--text)"/>`;
-  const server = (x, y, w, label, c) => `${rect(x, y, w, 46, { r: 4, c: c || 'var(--text)', w: c ? 2.5 : 1.5 })}${[11, 23, 35].map((d) => `<path d="M${x + 6} ${y + d} H${x + w - 14}" stroke="var(--muted)"/><circle cx="${x + w - 8}" cy="${y + d}" r="2" fill="var(--ok)"/>`).join('')}${label ? T(x + w / 2, y + 60, label, { s: 10 }) : ''}`;
-  const lock = (x, y, c = 'var(--gold)') => `<path d="M${x + 3} ${y} V${y - 5} a5 5 0 0 1 10 0 V${y}" fill="none" stroke="var(--text)" stroke-width="1.8"/><rect x="${x}" y="${y}" width="16" height="13" rx="2" fill="${c}" stroke="var(--text)"/>`;
+  const server = (x, y, w, label, c) => `${rect(x, y, w, 44, { r: 4, c: c || 'var(--text)', w: c ? 2.5 : 1.5 })}${[11, 22, 33].map((d) => `<path d="M${x + 6} ${y + d} H${x + w - 14}" stroke="var(--muted)"/><circle cx="${x + w - 8}" cy="${y + d}" r="2" fill="var(--ok)"/>`).join('')}${label ? T(x + w / 2, y + 58, label, { s: 10 }) : ''}`;
   const bubble = (x, y, w, lines, tx, ty, c = 'var(--text)') => {
     const h = 12 + lines.length * 16, mx = Math.max(x + 14, Math.min(tx, x + w - 14)), by = ty < y ? y : y + h;
     let g = `<path d="M${mx - 7} ${by} L${tx} ${ty} L${mx + 7} ${by}" fill="var(--card)" stroke="${c}" stroke-width="1.5"/>`;
     g += rect(x, y, w, h, { r: 12, c, w: 1.5 }) + `<path d="M${mx - 6} ${by} H${mx + 6}" stroke="var(--card)" stroke-width="3"/>`;
     return g + lines.map((t, i) => `<text x="${x + w / 2}" y="${y + 20 + i * 16}" text-anchor="middle" font-size="12" font-weight="${i ? 500 : 700}" fill="${c}">${t}</text>`).join('');
   };
-  // 패킷 칸: cells = [{w, t, s, f, c}] — 머리 칸은 노랑, 몸 칸은 종이, 뒤섞인 칸은 보라
-  const pkt = (x, y, cells, h = 50) => { let g = '', cx = x; for (const k of cells) { g += rect(cx, y, k.w, h, { r: 3, f: k.f || 'var(--paper)', c: k.c || 'var(--text)', w: k.c ? 2.5 : 1.5 }); g += `<text x="${cx + k.w / 2}" y="${y + (k.s ? 21 : h / 2 + 5)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${k.t}</text>`; if (k.s) g += `<text x="${cx + k.w / 2}" y="${y + 39}" text-anchor="middle" font-size="11" fill="var(--text)"${k.mono ? ' font-family="Consolas, monospace"' : ''}>${k.s}</text>`; cx += k.w; } return g; };
-  const HEAD = 'var(--head)', SCR = 'var(--scr)';
-  const brace = (x1, x2, y, t, c) => ln(`M${x1} ${y} V${y + 6} H${x2} V${y}`, c, 1.8) + T((x1 + x2) / 2, y + 22, t, { c, s: 12 });
-  const press = (ids, k) => ids.forEach((id, i) => $(id).setAttribute('aria-pressed', i === k));
+  // 택배 상자: 송장(노란 종이) + 안의 물건 쪽지. o.scr = 뒤섞임, o.fade = 흐리게
+  const parcel = (x, y, w, h, lines, o = {}) => {
+    let g = `<g${o.fade ? ' opacity=".3"' : ''}>` + rect(x, y, w, h, { r: 3, f: 'var(--box)', w: 2 }) + ln(`M${x + w / 2} ${y} V${y + h}`, 'var(--text)', 1, '3 3');
+    const lw = Math.min(w - 20, 170), lh = 14 + lines.length * 15;
+    g += rect(x + 10, y + 10, lw, lh, { r: 2, f: o.scr ? 'var(--scr)' : 'var(--label)', c: o.scr ? H : 'var(--text)', w: 1.2 });
+    g += lines.map((t, i) => `<text x="${x + 18}" y="${y + 26 + i * 15}" font-size="11" font-weight="${i ? 500 : 700}" fill="var(--text)"${o.scr ? ' font-family="Consolas, monospace"' : ''}>${t}</text>`).join('');
+    if (o.item) g += rect(x + w - 74, y + h - 40, 64, 30, { r: 2, f: o.scr ? 'var(--scr)' : 'var(--paper)', c: o.scr ? H : 'var(--text)', w: 1.2 }) + `<text x="${x + w - 42}" y="${y + h - 20}" text-anchor="middle" font-size="10" fill="var(--text)"${o.scr ? ' font-family="Consolas, monospace"' : ''}>${o.item}</text>`;
+    return g + '</g>';
+  };
+  const safe = (x, y, w, h, o = {}) => `<path d="M${x + w / 2 - 22} ${y} V${y - 10} H${x + w / 2 + 22} V${y}" fill="none" stroke="var(--text)" stroke-width="3.5"/>` + rect(x, y, w, h, { r: 8, f: 'var(--bag)', w: 2 }) + (o.open ? T(x + w - 22, y + 26, '🔓', { s: 18, bg: 'transparent' }) : `<rect x="${x + w - 36}" y="${y + 12}" width="22" height="18" rx="3" fill="var(--gold)" stroke="var(--text)"/><path d="M${x + w - 31} ${y + 12} V${y + 7} a6 6 0 0 1 12 0 V${y + 12}" fill="none" stroke="var(--text)" stroke-width="2"/>`);
+  const road = (x1, x2, y) => `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="14" fill="var(--road)"/><path d="M${x1} ${y + 7} H${x2}" stroke="var(--card)" stroke-width="2" stroke-dasharray="10 8"/>`;
+  const num = (n) => `<circle cx="16" cy="16" r="12" fill="var(--accent)"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${n}</text>`;
 
-  // ── ① 패킷 (780 × 260) ──
-  let p = 0;
+  // ── 0. 네 컷 (320 × 200) ──
+  const Y = '#f2c94c', RD = '#d64545', BL = '#3b6fd6', OR = '#e88a3a', GR = '#5aa86b', BR = '#8a5a3c';
+  const can = (x, y, c, label, o = {}) => `<g${o.op ? ` opacity="${o.op}"` : ''}><path d="M${x - 18} ${y - 16} H${x + 18} L${x + 15} ${y + 18} H${x - 15} Z" fill="${c}" stroke="var(--text)" stroke-width="1.5"/><ellipse cx="${x}" cy="${y - 16}" rx="18" ry="5" fill="${c}" stroke="var(--text)" stroke-width="1.5"/>${label ? T(x, y + 34, label, { s: 10 }) : ''}</g>`;
+  const PANELS = [
+    { cap: '<b>데이터 = 송장 붙은 택배</b> — 배달부는 송장만 보고 나른다.',
+      svg: () => road(0, 320, 170) + parcel(40, 60, 150, 100, ['받는 곳: naver', '보내는 곳: 나'], { item: '아이디 yw…' }) + person(250, 168, 'var(--sleeve)', { cap: 'var(--accent)' }) + bubble(200, 30, 110, ['송장만 봐요'], 250, 110) + num(1) },
+    { cap: '<b>잠금 = 글자 밀기</b> — 열쇠 숫자 3 이면 H → K. 숫자를 알아야 되돌린다.',
+      svg: () => ['H', 'E', 'L', 'L', 'O'].map((c, i) => rect(40 + i * 48, 50, 40, 40, { f: 'var(--paper)' }) + T(60 + i * 48, 77, c, { s: 18, bg: 'transparent' })).join('') + arrow(160, 96, 160, 116, G) + T(200, 110, '🔑 3칸 밀기', { c: G, a: 'start' })
+        + ['K', 'H', 'O', 'O', 'R'].map((c, i) => rect(40 + i * 48, 122, 40, 40, { f: 'var(--scr)', c: H }) + T(60 + i * 48, 149, c, { s: 18, bg: 'transparent' })).join('') + num(2) },
+    { cap: '<b>열쇠 나누기 = 물감 섞기</b> — 섞은 색만 주고받는다. 섞은 건 다시 못 나눈다.',
+      svg: () => can(60, 70, OR, '나: 노+빨') + can(260, 70, GR, '상대: 노+파') + ln('M84 100 C 140 130, 180 130, 236 100', M, 2, '5 4') + can(60, 160, BR, '') + can(260, 160, BR, '') + T(160, 175, '같은 갈색 = 열쇠 🔑', { c: G, s: 12 }) + num(3) },
+    { cap: '<b>VPN 가방 = 택배째 잠그고 새 송장</b> — 노트북 안에서, 와이파이로 나가기 전에.',
+      svg: () => rect(10, 40, 160, 150, { r: 10, f: 'var(--room)', c: 'var(--wall)', w: 3 }) + T(20, 58, '💻 노트북 안', { a: 'start', s: 11, bg: 'var(--room)' }) + safe(30, 90, 130, 70) + rect(38, 100, 78, 26, { r: 2, f: 'var(--label)' }) + T(77, 117, '송장: 통로 끝', { s: 9, bg: 'transparent' })
+        + arrow(176, 125, 230, 125, G) + T(262, 110, '📶 와이파이', { s: 11 }) + T(262, 146, '이미 가방!', { c: G, s: 12 }) + num(4) },
+  ];
+  $('comic').innerHTML = PANELS.map((p, i) => `<div class="panel"><svg viewBox="0 0 320 200" role="img" aria-label="${i + 1}컷"></svg><p>${p.cap}</p></div>`).join('');
+  [...$('comic').querySelectorAll('svg')].forEach((s, i) => { s.innerHTML = PANELS[i].svg(); });
+
+  // ── 1. 택배 (780 × 240) ──
+  let a = 0;
   const SAY1 = [
-    '<b>머리(헤더)</b>에는 보내는 곳 · 받는 곳 주소와 번호, <b>몸</b>에는 진짜 내용. 길은 <b>머리만 읽고</b> 다음 길을 고른다. 머리가 안 보이면 배달을 못 하니까 머리는 늘 읽을 수 있어야 한다.',
-    '<b>https</b>는 <b>몸만</b> 뒤섞는다. 머리는 길이 읽어야 하니 그대로 둔다. 그래서 길에서는 "naver 로 간다"는 보이고 내용은 안 보인다 — 05 의 "봉투".',
-    '큰 사진은 <b>여러 장</b>으로 잘린다. 장마다 머리에 <b>번호</b>가 있어서, 길이 갈라져 순서가 섞여 도착해도 받는 쪽이 번호대로 다시 붙인다.',
+    '데이터 한 덩어리 = <b>택배 상자 하나</b>. 노란 <b>송장</b>에는 받는 곳 · 보내는 곳 · 번호, 상자 <b>안</b>에는 진짜 내용(아이디 같은 것).',
+    '배달부(공유기 · 통신사)는 <b>송장만 보고</b> 다음 길을 고른다. 안은 볼 필요가 없다. 그래서 송장은 늘 읽을 수 있어야 하고, <b>안만</b> 잠글 수 있다 — 이게 https 봉투.',
+    '큰 사진은 상자 <b>여러 개</b>로 나뉜다. 송장마다 <b>번호</b>가 있어서, 길이 갈라져 섞여 도착해도 받는 쪽이 번호대로 다시 붙인다.',
   ];
   function draw1() {
-    press(['p0', 'p1', 'p2'], p);
+    press(['a0', 'a1', 'a2'], a);
     let g = '';
-    if (p < 2) {
-      const body = p === 0 ? { w: 300, t: '몸 (내용)', s: '아이디 yw… · 비밀번호 1234', f: 'var(--paper)' } : { w: 300, t: '몸 (내용) 🔒', s: 'x7#Qk$e9!Lm@2vZ…', f: SCR, c: H, mono: true };
-      g += pkt(40, 70, [{ w: 140, t: '보내는 곳', s: '192.168.0.5', f: HEAD }, { w: 150, t: '받는 곳', s: 'naver (223.130.○.○)', f: HEAD }, { w: 80, t: '번호', s: '1 / 1', f: HEAD }, body], 64);
-      g += brace(40, 410, 140, '머리 (헤더) — 길이 읽는 곳', B) + brace(410, 710, 140, p ? '몸 — https 가 뒤섞음' : '몸 — 진짜 내용', p ? H : M);
-      g += T(40, 50, '📨 패킷 한 장', { a: 'start', s: 14 });
-      g += person(740, 252, 'var(--spy)', { spy: true });
-      g += bubble(500, 196, 200, p ? ['naver 가는구나.', '내용은 뒤섞여서 몰라'] : ['naver 가는구나.', '아이디도 다 보여 😏'], 726, 214, p ? 'var(--text)' : R);
+    if (a < 2) {
+      g += road(0, 780, 210);
+      g += parcel(250, 50, 280, 150, ['받는 곳: naver', '보내는 곳: 내 노트북', '번호: 1'], { item: '아이디 yw…' });
+      if (a === 0) {
+        g += arrow(200, 85, 256, 85, B) + T(150, 80, '송장', { c: B, s: 14 }) + T(150, 98, '(누구에게)', { c: B, s: 11, w: 500 });
+        g += arrow(600, 165, 524, 165, M) + T(650, 160, '안의 물건', { s: 14 }) + T(650, 178, '(진짜 내용)', { s: 11, w: 500, c: M });
+      } else {
+        g += `<circle cx="345" cy="85" r="58" fill="none" stroke="${B}" stroke-width="3"/>` + person(640, 206, 'var(--sleeve)', { cap: 'var(--accent)' }) + T(640, 228, '배달부 (공유기 · 통신사)', { s: 10, c: M });
+        g += bubble(560, 20, 200, ['송장 보고 naver 로 →', '안은 안 봐요'], 640, 140);
+        g += T(470, 120, '안은 볼 필요 없음', { c: M, s: 11 });
+      }
     } else {
-      // 보내는 쪽: 사진을 여섯 장으로
-      g += T(80, 30, '🖼 사진을 자름', { s: 12 });
-      for (let i = 0; i < 6; i++) g += rect(30 + (i % 3) * 34, 44 + Math.floor(i / 3) * 34, 32, 32, { r: 2, f: `hsl(${200 + i * 18} 45% 62%)`, w: 1 }) + T(46 + (i % 3) * 34, 65 + Math.floor(i / 3) * 34, i + 1, { s: 12, bg: 'transparent' });
-      g += laptop(64, 150);
-      // 길: 번호가 섞여서 간다
-      g += `<rect x="150" y="150" width="480" height="16" fill="var(--road)"/>`;
-      [3, 1, 5, 2, 6, 4].forEach((n, i) => { const x = 170 + i * 76, y = 110 + (i % 2) * 6; g += rect(x, y, 56, 32, { r: 3, f: 'var(--paper)' }) + rect(x, y, 56, 12, { r: 3, f: HEAD, w: 1 }) + T(x + 28, y + 10, '번호 ' + n, { s: 9, bg: 'transparent' }) + `<rect x="${x + 16}" y="${y + 15}" width="24" height="14" fill="hsl(${200 + (n - 1) * 18} 45% 62%)"/>`; });
-      g += T(390, 190, '길이 갈라져서 순서가 섞여 도착', { c: M });
-      // 받는 쪽: 번호대로 다시
-      g += T(700, 30, '번호대로 붙임', { s: 12 });
-      for (let i = 0; i < 6; i++) g += rect(650 + (i % 3) * 34, 44 + Math.floor(i / 3) * 34, 32, 32, { r: 2, f: `hsl(${200 + i * 18} 45% 62%)`, w: 1 }) + T(666 + (i % 3) * 34, 65 + Math.floor(i / 3) * 34, i + 1, { s: 12, bg: 'transparent' });
-      g += laptop(684, 150) + T(700, 186, '받는 쪽', { c: M, s: 10 });
-      g += T(390, 236, '머리의 번호 덕에 사진이 원래대로', { c: G, s: 12 });
+      g += T(80, 26, '🖼 사진을 자름', { s: 12 });
+      const tile = (x, y, i) => rect(x, y, 32, 32, { r: 2, f: `hsl(${200 + i * 18} 45% 62%)`, w: 1 }) + T(x + 16, y + 21, i + 1, { s: 12, bg: 'transparent' });
+      for (let i = 0; i < 6; i++) g += tile(30 + (i % 3) * 34, 40 + Math.floor(i / 3) * 34, i);
+      g += road(150, 630, 160);
+      [3, 1, 5, 2, 6, 4].forEach((n, i) => { const x = 166 + i * 76, y = 112 + (i % 2) * 6; g += rect(x, y, 58, 40, { r: 3, f: 'var(--box)' }) + rect(x + 5, y + 5, 48, 14, { r: 2, f: 'var(--label)', w: 1 }) + T(x + 29, y + 16, '번호 ' + n, { s: 9, bg: 'transparent' }) + `<rect x="${x + 18}" y="${y + 23}" width="22" height="12" fill="hsl(${200 + (n - 1) * 18} 45% 62%)"/>`; });
+      g += T(390, 196, '길이 갈라져 순서가 섞여 도착', { c: M });
+      g += T(700, 26, '번호대로 붙임', { s: 12 });
+      for (let i = 0; i < 6; i++) g += tile(650 + (i % 3) * 34, 40 + Math.floor(i / 3) * 34, i);
+      g += T(390, 226, '송장의 번호 덕에 사진이 원래대로', { c: G, s: 12 });
     }
-    $('g1').innerHTML = g; $('say1').innerHTML = SAY1[p];
+    $('g1').innerHTML = g; $('say1').innerHTML = SAY1[a];
   }
-  ['p0', 'p1', 'p2'].forEach((id, i) => $(id).addEventListener('click', () => { p = i; draw1(); }));
+  ['a0', 'a1', 'a2'].forEach((id, i) => $(id).addEventListener('click', () => { a = i; draw1(); }));
   draw1();
 
-  // ── ② 2-1 글자 밀기 (780 × 230) ──
+  // ── 2. 글자 밀기 (780 × 260) ──
+  let hk = 0;
   const WORD = 'HELLO';
   const shift = (s, k) => [...s].map((c) => String.fromCharCode((c.charCodeAt(0) - 65 + k + 26) % 26 + 65)).join('');
   function draw2() {
-    const k = +$('kR').value, gk = +$('gR').value, enc = shift(WORD, k), dec = shift(enc, -gk), ok = dec === WORD;
-    $('kV').textContent = k; $('gV').textContent = gk;
-    const row = (y, s, f, c, lab, lc) => T(20, y + 30, lab, { a: 'start', s: 12, c: lc }) + [...s].map((ch, i) => rect(250 + i * 58, y, 50, 46, { r: 6, f, c }) + T(275 + i * 58, y + 31, ch, { s: 22, bg: 'transparent' })).join('');
+    press(['h0', 'h1'], hk);
+    const k = +$('kR').value, guess = hk ? k : (k % 9) + 4, enc = shift(WORD, k), dec = shift(enc, -guess), ok = dec === WORD;
+    $('kV').textContent = k;
+    const row = (y, s, f, c, lab, lc) => T(20, y + 30, lab, { a: 'start', s: 13, c: lc }) + [...s].map((ch, i) => rect(200 + i * 58, y, 50, 46, { r: 6, f, c }) + T(225 + i * 58, y + 31, ch, { s: 22, bg: 'transparent' })).join('');
     let g = row(10, WORD, 'var(--paper)', 'var(--text)', '원래 글자', 'var(--text)');
-    g += arrow(395, 62, 395, 84, G) + T(420, 78, `🔑 열쇠 ${k} 만큼 밀기`, { a: 'start', c: G, s: 12 });
-    g += row(88, enc, SCR, H, '뒤섞은 글자 (길에 보임)', H);
-    g += arrow(395, 140, 395, 162, ok ? G : R) + T(420, 156, `👀 짐작 ${gk} 만큼 되돌리기`, { a: 'start', c: ok ? G : R, s: 12 });
-    g += row(166, dec, ok ? 'var(--chip-on)' : 'var(--card)', ok ? G : R, '해커가 되돌린 글자', ok ? G : R);
-    g += T(690, 196, ok ? '✓ 맞음!' : '✕ 엉뚱함', { a: 'start', c: ok ? G : R, s: 15 });
+    g += arrow(345, 62, 345, 86, G) + T(370, 80, `🔑 ${k}칸 뒤로 밀기`, { a: 'start', c: G, s: 12 });
+    g += row(90, enc, 'var(--scr)', H, '뒤섞은 글자', H) + T(20, 150, '(길에서 누구나 봄)', { a: 'start', s: 10, c: M, w: 500 });
+    g += arrow(345, 142, 345, 166, ok ? G : R) + T(370, 160, hk ? `🔑 ${guess}칸 되돌리기 (맞는 숫자)` : `👀 ${guess}칸 되돌려 봄 (짐작)`, { a: 'start', c: ok ? G : R, s: 12 });
+    g += row(170, dec, ok ? 'var(--chip-on)' : 'var(--card)', ok ? G : R, hk ? '되돌린 글자' : '해커가 되돌린 글자', ok ? G : R);
+    g += T(520, 203, ok ? '✓ 원래대로!' : '✕ 엉뚱한 글자', { a: 'start', c: ok ? G : R, s: 15 });
+    // 오른쪽: H 가 k칸 밀리는 작은 줄
+    const n = k + 1, w = Math.min(26, Math.floor(200 / n));
+    g += T(680, 26, `H 를 ${k}칸 밀면?`, { s: 12 });
+    for (let i = 0; i < n; i++) { const x = 680 - (n * w) / 2 + i * w; g += rect(x, 36, w - 2, 24, { r: 3, f: i === 0 ? 'var(--paper)' : i === k ? 'var(--scr)' : 'var(--card)', c: i === k ? H : 'var(--line)', w: 1 }) + T(x + (w - 2) / 2, 53, String.fromCharCode(72 + i), { s: 11, bg: 'transparent', c: i === 0 || i === k ? 'var(--text)' : M }); }
+    g += T(680, 78, `H → ${String.fromCharCode(72 + k)}`, { s: 13, c: H });
     $('g2').innerHTML = g;
     $('say2').innerHTML = ok
-      ? `해커가 열쇠 <b>${k}</b>를 맞혔다! 그림 열쇠는 25가지뿐이라 다 해 보면 금방 맞는다. 실제 열쇠는 <b>2<sup>256</sup>가지</b> — 우주의 원자 수와 맞먹는 크기라 다 해 보는 건 불가능하다.`
-      : `열쇠가 틀리면 <b>${dec}</b> 같은 엉뚱한 글자만 나온다. 뒤섞은 글자 <b>${enc}</b>는 길에서 누구나 보지만, 열쇠 없이는 뜻이 없다. 이게 "잠금"의 정체.`;
+      ? `맞는 숫자 <b>${k}</b>를 알면 거꾸로 밀어 <b>HELLO</b>가 돌아온다. 상대(사이트 · 통로 끝)는 열쇠를 알고 있으니 이렇게 연다. 그림 숫자는 9개뿐이지만 실제 열쇠는 <b>2<sup>256</sup>가지</b>라 해커가 다 넣어 보는 건 불가능하다.`
+      : `해커는 숫자를 모르니 아무거나(<b>${guess}</b>) 넣어 본다 → <b>${dec}</b>. 엉뚱한 글자. 뒤섞은 글자 <b>${enc}</b>는 길에서 누구나 보지만 숫자 없이는 뜻이 없다. 이게 "잠금"의 정체.`;
   }
-  $('kR').addEventListener('input', draw2); $('gR').addEventListener('input', draw2);
+  $('kR').addEventListener('input', draw2);
+  ['h0', 'h1'].forEach((id, i) => $(id).addEventListener('click', () => { hk = i; draw2(); }));
   draw2();
 
-  // ── ② 2-2 물감 섞기 (780 × 280) ──
+  // ── 3. 물감 섞기 (780 × 280) ──
   let m = 0;
-  const Y = '#f2c94c', RD = '#d64545', BL = '#3b6fd6', OR = '#e88a3a', GR = '#5aa86b', BR = '#8a5a3c';
-  const can = (x, y, c, label, o = {}) => `<g${o.op ? ` opacity="${o.op}"` : ''}><path d="M${x - 20} ${y - 18} H${x + 20} L${x + 17} ${y + 20} H${x - 17} Z" fill="${c}" stroke="var(--text)" stroke-width="1.5"/><ellipse cx="${x}" cy="${y - 18}" rx="20" ry="5" fill="${c}" stroke="var(--text)" stroke-width="1.5"/>${label ? T(x, y + 36, label, { s: 10 }) : ''}</g>`;
   const SAY3 = [
-    '<b>1 공개 색</b>: 나와 통로 끝이 <b>노랑</b>을 쓰자고 정한다. 길로 말하니 해커도 노랑을 안다. 괜찮다.',
-    '<b>2 비밀 색 섞기</b>: 나는 <b>빨강</b>, 통로 끝은 <b>파랑</b>을 몰래 고른다(절대 안 보냄). 각자 노랑에 섞어 <b>주황</b>과 <b>초록</b>을 만든다.',
-    '<b>3 섞은 색 바꾸기</b>: 주황과 초록만 길로 보낸다. 해커는 노랑 · 주황 · 초록을 다 보지만, <b>섞인 색에서 빨강 · 파랑을 다시 뽑아낼 수 없다</b>.',
-    '<b>4 같은 갈색</b>: 나는 받은 초록에 내 빨강을, 통로 끝은 받은 주황에 자기 파랑을 섞는다. 둘 다 <b>노랑 + 빨강 + 파랑 = 같은 갈색</b>. 이 갈색이 열쇠다. 해커는 빨강도 파랑도 없어서 못 만든다.',
+    '<b>1</b> 나와 상대가 "<b>노랑</b>으로 시작하자"고 정한다. 길로 말하니 해커도 노랑을 안다. 괜찮다.',
+    '<b>2</b> 각자 <b>비밀 색</b>을 몰래 고른다(나 빨강, 상대 파랑 — 절대 안 보냄). 노랑에 섞어 <b>주황</b>, <b>초록</b>을 만든다.',
+    '<b>3</b> 섞은 색(주황 · 초록)만 길로 주고받는다. 해커는 노랑 · 주황 · 초록을 다 보지만, <b>섞인 색에서 빨강 · 파랑을 다시 뽑아낼 수 없다</b>.',
+    '<b>4</b> 받은 색에 내 비밀 색을 섞는다. 나: 초록 + 빨강, 상대: 주황 + 파랑 → 둘 다 <b>노 + 빨 + 파 = 같은 갈색</b>. 이 갈색이 2번의 <b>열쇠 숫자</b>다. 해커는 비밀 색이 없어 못 만든다.',
   ];
   function draw3() {
     press(['m0', 'm1', 'm2', 'm3'], m);
     let g = `<rect x="250" y="0" width="280" height="280" fill="var(--road)" opacity=".25"/>` + T(390, 270, '길 (해커가 보는 곳)', { c: M });
-    g += T(110, 22, '🙋 나 (노트북)', { s: 13 }) + T(670, 22, '🏢 통로 끝', { s: 13 });
+    g += T(110, 22, '🙋 나', { s: 13 }) + T(670, 22, '🏢 상대 (사이트 · 통로 끝)', { s: 13 });
     g += person(390, 120, 'var(--spy)', { spy: true });
     const seen = ['노랑'];
-    // 공개 색
     g += can(80, 70, Y, '공개 노랑') + can(640, 70, Y, '공개 노랑');
     if (m >= 1) {
-      g += can(150, 70, RD, '비밀 빨강') + can(710, 70, BL, '비밀 파랑');
-      g += T(150, 120, '🤫 안 보냄', { c: R, s: 10 }) + T(710, 120, '🤫 안 보냄', { c: R, s: 10 });
+      g += can(150, 70, RD, '비밀 빨강') + can(710, 70, BL, '비밀 파랑') + T(150, 120, '🤫 안 보냄', { c: R, s: 10 }) + T(710, 120, '🤫 안 보냄', { c: R, s: 10 });
       if (m < 3) {
-        g += arrow(80, 130, 105, 158, M) + arrow(150, 130, 125, 158, M) + can(115, 190, OR, '주황 = 노 + 빨');
-        g += arrow(640, 130, 665, 158, M) + arrow(710, 130, 685, 158, M) + can(675, 190, GR, '초록 = 노 + 파');
+        g += arrow(80, 128, 105, 158, M) + arrow(150, 128, 125, 158, M) + can(115, 190, OR, '주황 = 노 + 빨');
+        g += arrow(640, 128, 665, 158, M) + arrow(710, 128, 685, 158, M) + can(675, 190, GR, '초록 = 노 + 파');
       }
     }
-    if (m >= 2) {
-      g += ln('M145 190 C 300 160, 480 160, 640 175', OR, 3, '6 4') + ln('M645 205 C 480 235, 300 235, 145 215', GR, 3, '6 4');
-      g += can(330, 200, OR, '', { op: .9 }) + can(450, 200, GR, '', { op: .9 });
-      seen.push('주황', '초록');
-    }
+    if (m >= 2) { g += ln('M145 190 C 300 160, 480 160, 640 175', OR, 3, '6 4') + ln('M645 205 C 480 235, 300 235, 145 215', GR, 3, '6 4') + can(330, 200, OR, '') + can(450, 200, GR, ''); seen.push('주황', '초록'); }
     if (m >= 3) {
-      g += can(60, 200, GR, '받은 초록') + T(98, 205, '+ 빨강', { c: RD, s: 11 }) + arrow(128, 200, 160, 200, M) + can(200, 200, BR, '갈색 🔑');
-      g += can(580, 200, BR, '갈색 🔑') + arrow(632, 200, 610, 200, M) + T(654, 205, '+ 파랑', { c: BL, s: 11 }) + can(710, 200, OR, '받은 주황');
+      g += can(60, 200, GR, '받은 초록') + T(98, 205, '+빨', { c: RD, s: 11 }) + arrow(118, 200, 160, 200, M) + can(200, 200, BR, '갈색 🔑');
+      g += can(580, 200, BR, '갈색 🔑') + arrow(662, 200, 620, 200, M) + T(680, 205, '+파', { c: BL, s: 11 }) + can(720, 200, OR, '받은 주황');
     }
     g += bubble(290, 10, 200, m >= 3 ? ['노 · 주 · 초는 봤는데', '갈색은 못 만들어 🤷'] : [`보이는 색: ${seen.join(' · ')}`], 390, 62, m >= 3 ? G : 'var(--text)');
     $('g3').innerHTML = g; $('say3').innerHTML = SAY3[m];
@@ -289,93 +295,76 @@
   ['m0', 'm1', 'm2', 'm3'].forEach((id, i) => $(id).addEventListener('click', () => { m = i; draw3(); }));
   draw3();
 
-  // ── ③ 캡슐화 (780 × 270) ──
+  // ── 4. 택배째 잠그기 (780 × 250) ──
   let e = 0;
-  const INNER = [{ w: 130, t: '보내는 곳', s: '10.8.0.2 (사원증)', f: HEAD }, { w: 150, t: '받는 곳', s: '192.168.0.73 (사내)', f: HEAD }, { w: 170, t: '몸', s: '보고서 내용…' }];
+  const ORIG = ['받는 곳: 사내 서버', '(192.168.0.73)', '보내는 곳: 나'];
   const SAY4 = [
-    '<b>1 원래 편지</b>: 앱이 만든 패킷. 보내는 곳은 <b>사원증 번호 10.8.0.2</b>(④에서 받음), 받는 곳은 <b>회사 안 사내 서버 192.168.0.73</b>. 이 주소는 회사 안에서만 통한다 — 그대로 인터넷에 내보내면 길을 못 찾는다.',
-    '<b>2 통째로 잠금</b>: 머리와 몸을 <b>통째로</b> ②의 갈색 열쇠로 뒤섞는다. 이제 "사내 서버로 간다"는 것도 안 보인다.',
-    '<b>3 겉 머리 붙이기</b>: 뒤섞은 덩어리 앞에 <b>새 머리</b>를 붙인다. 받는 곳 = <b>통로 끝 203.0.113.24 의 51820번 창구</b>. 인터넷에서 통하는 주소라 길이 배달할 수 있다. 길은 이 겉 머리만 읽는다 — 05 의 "가방 송장".',
-    '<b>4 통로 끝에서 벗기기</b>: 통로 끝이 겉 머리를 떼고, 갈색 열쇠로 풀어 <b>원래 편지</b>를 되살린다. 그다음은 회사 안 길로 사내 서버에 넘긴다. 사내 서버는 "10.8.0.2 가 보냈네, 사내 직원이구나"로 받는다.',
+    '<b>1</b> 앱이 만든 원래 택배. 송장의 받는 곳은 <b>회사 안 사내 서버</b>. 이 주소는 회사 안에서만 통해서 바깥 배달부는 어디인지 모른다.',
+    '<b>2</b> 택배를 <b>송장까지 통째로</b> 갈색 열쇠로 뒤섞어 금고에 넣는다. 이제 "사내 서버로 간다"는 것도 안 보인다.',
+    '<b>3</b> 금고 위에 <b>새 송장</b>을 붙인다: 받는 곳 = <b>통로 끝</b>(바깥에서 통하는 주소). 배달부는 새 송장만 보고 나른다 — 05 의 "가방".',
+    '<b>4</b> 통로 끝이 새 송장을 떼고, 갈색 열쇠로 금고를 열어 <b>원래 택배</b>를 꺼낸다. 원래 송장대로 사내 서버에 넘긴다.',
   ];
   function draw4() {
     press(['e0', 'e1', 'e2', 'e3'], e);
-    let g = '';
-    const lockedBlob = (x, y) => pkt(x, y, [{ w: 450, t: '🔒 뒤섞인 덩어리 (원래 머리 + 몸)', s: 'Zp9#vQ!m2@kL7$wX…', f: SCR, c: H, mono: true }]);
+    let g = road(0, 780, 226);
     if (e === 0) {
-      g += T(30, 40, '① 앱이 만든 원래 편지', { a: 'start', s: 13 }) + pkt(160, 70, INNER);
-      g += brace(160, 440, 124, '머리: 회사 안 주소', B);
-      g += T(390, 210, '이 주소(10.8 · 192.168)는 인터넷 길에서 안 통한다', { c: R, s: 12 });
+      g += parcel(260, 50, 260, 160, ORIG, { item: '보고서…' }) + T(390, 30, '① 원래 택배', { s: 13 });
     } else if (e === 1) {
-      g += T(30, 40, '② 갈색 열쇠로 통째로 뒤섞기', { a: 'start', s: 13 }) + `<g opacity=".35">${pkt(160, 50, INNER)}</g>`;
-      g += arrow(385, 104, 385, 134, G) + T(410, 124, '🔑 갈색 열쇠', { a: 'start', c: G, s: 12 }) + lockedBlob(160, 140);
+      g += T(390, 24, '② 송장까지 통째로 뒤섞기', { s: 13 });
+      g += parcel(40, 50, 220, 150, ORIG, { item: '보고서…', fade: true });
+      g += arrow(276, 125, 340, 125, G) + T(308, 112, '🔑 갈색', { c: G, s: 11 });
+      g += safe(360, 60, 360, 150) + parcel(380, 80, 220, 110, ['Zp9#vQ!m2@k', 'L7$wX…'], { scr: true, item: 'x7#Qk$' });
     } else if (e === 2) {
-      g += T(30, 40, '③ 앞에 겉 머리를 붙인다 = 가방', { a: 'start', s: 13 });
-      g += rect(16, 64, 748, 70, { r: 10, f: 'var(--bag)', c: 'var(--text)', w: 2 });
-      g += pkt(26, 74, [{ w: 140, t: '겉: 보내는 곳', s: '카페 공인 주소', f: HEAD, c: G }, { w: 150, t: '겉: 받는 곳', s: '203.0.113.24 :51820', f: HEAD, c: G }]);
-      g += pkt(316, 74, [{ w: 438, t: '🔒 뒤섞인 덩어리', s: 'Zp9#vQ!m2@kL7$wX…', f: SCR, c: H, mono: true }]);
-      g += brace(26, 316, 140, '길이 읽는 겉 머리 (송장)', G) + brace(316, 754, 140, '길은 못 읽음', H);
-      g += `<rect x="0" y="210" width="780" height="14" fill="var(--road)"/>` + person(120, 262, 'var(--spy)', { spy: true });
-      g += bubble(160, 200, 290, ['통로 끝(203.0.113.24)으로 가는구나.', '안에 뭐가, 어디로 가는지는 몰라 🤷'], 132, 222);
+      g += T(390, 24, '③ 금고 위에 새 송장', { s: 13 });
+      g += safe(140, 60, 360, 150) + parcel(160, 104, 220, 96, ['Zp9#vQ!m2@k'], { scr: true });
+      g += rect(160, 68, 200, 32, { r: 2, f: 'var(--label)', c: G, w: 2.5 }) + T(260, 89, '새 송장: 통로 끝 (203.0.113.24)', { s: 11, bg: 'transparent' });
+      g += person(620, 222, 'var(--sleeve)', { cap: 'var(--accent)' }) + bubble(540, 40, 230, ['새 송장 보고 통로 끝으로 →', '금고 안은 몰라요'], 620, 160);
     } else {
-      g += T(30, 30, '④ 통로 끝: 겉 머리 떼고 → 갈색 열쇠로 풀기 → 사내로', { a: 'start', s: 13 });
-      g += `<g opacity=".35">${pkt(30, 46, [{ w: 140, t: '겉 머리', s: '203.0.113.24', f: HEAD }])}</g>` + T(100, 112, '✂ 떼어 냄', { c: M, s: 11 });
-      g += pkt(200, 46, [{ w: 300, t: '🔒 뒤섞인 덩어리', s: 'Zp9#vQ!m2@kL7$wX…', f: SCR, c: H, mono: true }]);
-      g += arrow(350, 100, 350, 130, G) + T(372, 120, '🔑 갈색 열쇠로 풀기', { a: 'start', c: G, s: 12 });
-      g += pkt(130, 136, INNER) + arrow(584, 161, 640, 161, 'var(--text)');
-      g += server(650, 138, 60, '사내 서버') + bubble(600, 214, 170, ['10.8.0.2 가 보냈네,', '사내 직원이구나 ✓'], 680, 200, G);
+      g += T(390, 24, '④ 통로 끝: 새 송장 떼고 → 열고 → 원래 택배', { s: 13 });
+      g += server(20, 80, 70, '통로 끝', G);
+      g += rect(110, 52, 150, 28, { r: 2, f: 'var(--label)', op: .35 }) + T(185, 70, '✂ 새 송장 뗌', { s: 11, c: M });
+      g += safe(110, 100, 160, 100, { open: true });
+      g += arrow(282, 150, 330, 150, G) + T(306, 138, '🔑', { s: 13 });
+      g += parcel(340, 80, 230, 130, ORIG, { item: '보고서…' });
+      g += arrow(580, 145, 640, 145, 'var(--text)') + server(650, 122, 70, '사내 서버');
     }
     $('g4').innerHTML = g; $('say4').innerHTML = SAY4[e];
   }
   ['e0', 'e1', 'e2', 'e3'].forEach((id, i) => $(id).addEventListener('click', () => { e = i; draw4(); }));
   draw4();
 
-  // ── ④ 노트북 안 (780 × 300) ──
+  // ── 5. 노트북 안 (780 × 270) ──
   let n = 0;
   const SAY5 = [
-    '<b>VPN 끔</b>: 앱 → 경로 안내판 → <b>와이파이 카드</b> → 전파. 안내판에는 "전부 와이파이로" 한 줄뿐. 나가는 건 https 봉투 그대로라 카페 공유기가 <b>받는 곳</b>을 본다.',
-    '<b>접속하는 순간</b>: VPN 프로그램이 통로 끝과 ②의 <b>물감 섞기</b>로 갈색 열쇠를 나눈다. 그리고 통로 끝이 <b>사원증 번호 10.8.0.2</b>를 내준다. 프로그램은 노트북 안에 <b>가상 랜카드</b>를 만들고 이 번호를 단다. 안내판도 바꾼다.',
-    '<b>VPN 켬</b>: 앱 → 안내판이 "나머지 전부 <b>가상 랜카드</b>로" → VPN 프로그램이 받아 ③(통째 잠금 + 겉 머리) → 안내판이 "통로 끝 주소는 <b>와이파이</b>로" → 전파. 그래서 <b>와이파이 카드에 닿을 때 이미 가방</b>이다. 카페 공유기도, 같은 와이파이의 다른 기기도 가방만 본다.',
+    '<b>VPN 끔</b>: 앱 → <b>와이파이 우편함</b> → 밖. 나가는 건 https 봉투 그대로라 카페 공유기가 <b>받는 곳</b>을 본다.',
+    '<b>VPN 켬</b>: 켜는 순간 <b>VPN 전용 우편함</b>이 생긴다. 앱 → VPN 우편함 → <b>비서(VPN 프로그램)</b>가 4번(통째로 잠금 + 새 송장) → 와이파이 우편함 → 밖. 그래서 <b>와이파이에 닿을 때 이미 가방</b>. 카페 공유기도, 같은 와이파이의 다른 기기도 가방만 본다.',
   ];
   function draw5() {
-    press(['n0', 'n1', 'n2'], n);
-    const on = n === 2, conn = n === 1;
-    let g = rect(14, 14, 520, 272, { r: 14, f: 'var(--room)', c: 'var(--wall)', w: 3 }) + T(30, 38, '💻 내 노트북 안', { a: 'start', s: 13 });
-    // 앱
-    g += rect(34, 60, 110, 50, {}) + T(89, 82, '🌐 앱', { s: 12, bg: 'var(--card)' }) + T(89, 99, '브라우저 · 업무', { s: 10, w: 500, bg: 'var(--card)' });
-    // 안내판 (라우팅 표)
-    g += rect(184, 52, 200, 76, { f: HEAD, c: B }) + T(284, 70, '🪧 경로 안내판 (라우팅 표)', { s: 11, bg: HEAD });
-    const rules = n === 0 ? ['전부 → 와이파이 카드'] : ['통로 끝 주소 → 와이파이', '나머지 전부 → 가상 랜카드'];
-    rules.forEach((r, i) => { g += `<text x="194" y="${92 + i * 18}" font-size="11" fill="var(--text)">${r}</text>`; });
-    // 와이파이 카드 (진짜)
-    g += rect(400, 200, 116, 56, { c: 'var(--text)' }) + T(458, 222, '📶 와이파이 카드', { s: 11, bg: 'var(--card)' }) + T(458, 240, '(진짜)', { s: 10, w: 500, c: M, bg: 'var(--card)' });
-    // 가상 랜카드 + VPN 프로그램
-    const vOp = n === 0 ? .18 : 1;
-    g += `<g opacity="${vOp}">` + rect(184, 170, 150, 56, { dash: '5 4', c: G, w: 2 }) + T(259, 192, '🧩 가상 랜카드', { s: 11, c: G, bg: 'var(--card)' }) + T(259, 211, n ? '사원증 10.8.0.2' : '(없음)', { s: 10, c: G, bg: 'var(--card)' }) + '</g>';
-    g += `<g opacity="${vOp}">` + rect(400, 60, 116, 66, { c: G, w: 2 }) + T(458, 82, '🔐 VPN 프로그램', { s: 11, c: G, bg: 'var(--card)' }) + T(458, 100, '③ 잠금 + 겉 머리', { s: 10, bg: 'var(--card)' }) + T(458, 115, '갈색 열쇠 보관', { s: 10, w: 500, c: M, bg: 'var(--card)' }) + '</g>';
-    // 바깥
-    g += `<rect x="534" y="250" width="246" height="14" fill="var(--road)"/>` + T(600, 282, '카페 공유기 · 길', { c: M, s: 10 });
-    g += server(690, 70, 70, '통로 끝', G);
-    if (n === 0) {
-      g += arrow(144, 85, 182, 85, H) + ln('M284 128 V150 Q284 160 300 160 H440 Q458 160 458 175', H, 2.5) + arrow(458, 175, 458, 198, H);
-      g += ln('M516 228 C 560 228, 560 248, 600 250', H, 2.5, '5 4');
-      g += rect(570, 180, 78, 42, { r: 2, f: 'var(--env)', c: H }) + T(609, 206, '📩 받는 곳 보임', { s: 10, bg: 'var(--env)' });
-    } else if (conn) {
-      g += ln('M516 93 C 600 93, 620 93, 688 93', G, 2.5, '5 4') + T(602, 84, '② 물감 섞기 → 🔑', { c: G, s: 11 });
-      g += arrow(688, 130, 340, 196, B) + rect(560, 140, 120, 30, { r: 6, f: HEAD, c: B }) + T(620, 160, '🪪 너는 10.8.0.2', { s: 11, bg: HEAD });
-      g += T(284, 150, '↑ 안내판도 바뀜', { c: B, s: 10 });
+    press(['n0', 'n1'], n);
+    const on = n === 1;
+    let g = rect(14, 14, 540, 242, { r: 14, f: 'var(--room)', c: 'var(--wall)', w: 3 }) + T(30, 38, '💻 내 노트북 안', { a: 'start', s: 13, bg: 'var(--room)' });
+    g += rect(40, 70, 110, 60, {}) + T(95, 96, '🌐 앱', { s: 13, bg: 'var(--card)' }) + T(95, 116, '브라우저 · 업무', { s: 10, w: 500, bg: 'var(--card)' });
+    // 와이파이 우편함
+    g += rect(400, 170, 130, 60, {}) + T(465, 196, '📶 와이파이 우편함', { s: 11, bg: 'var(--card)' }) + T(465, 214, '(원래 있음)', { s: 10, w: 500, c: M, bg: 'var(--card)' });
+    // VPN 우편함 + 비서
+    g += `<g opacity="${on ? 1 : .18}">` + rect(200, 60, 140, 70, { dash: '6 4', c: G, w: 2.5 }) + T(270, 88, '🧩 VPN 전용 우편함', { s: 11, c: G, bg: 'var(--card)' }) + T(270, 108, '(켤 때 생김)', { s: 10, w: 500, c: G, bg: 'var(--card)' }) + '</g>';
+    g += `<g opacity="${on ? 1 : .18}">` + person(440, 120, 'var(--sleeve)') + T(440, 140, '🔐 비서', { s: 11, c: G, bg: 'var(--room)' }) + T(440, 154, '(VPN 프로그램)', { s: 9, w: 500, c: M, bg: 'var(--room)' }) + '</g>';
+    g += road(554, 780, 230) + T(660, 262, '카페 공유기 · 길', { c: M, s: 10 });
+    if (!on) {
+      g += ln('M150 100 C 260 100, 300 200, 396 200', H, 3) + arrow(380, 200, 398, 200, H);
+      g += ln('M530 200 C 560 200, 580 226, 600 228', H, 3, '5 4');
+      g += parcel(600, 120, 150, 90, ['받는 곳: naver'], { item: '🔒 봉투' }) + T(675, 112, '받는 곳 보임', { c: H, s: 11 });
     } else {
-      g += arrow(144, 85, 182, 85, A);
-      g += ln('M240 128 V168', A, 2.5) + arrow(240, 150, 240, 168, A) + T(212, 150, '①', { c: A, s: 12 });
-      g += ln('M334 198 C 370 198, 370 110, 398 100', A, 2.5) + arrow(380, 104, 398, 99, A) + T(360, 160, '②', { c: A, s: 12 });
-      g += ln('M458 126 V198', G, 3) + arrow(458, 180, 458, 198, G) + T(474, 164, '③ 가방', { c: G, s: 12, a: 'start' });
-      g += ln('M516 228 C 560 228, 560 248, 600 250', G, 3);
-      g += rect(570, 176, 74, 44, { r: 5, f: 'var(--bag)', c: 'var(--text)' }) + lock(599, 192) + T(607, 236, '💼 가방만 보임', { s: 10, c: G });
-      g += ln('M650 250 C 700 250, 725 180, 725 118', G, 3, '6 4');
+      g += arrow(150, 98, 198, 98, A) + T(174, 86, '①', { c: A, s: 12 });
+      g += arrow(340, 95, 420, 80, A) + T(380, 76, '②', { c: A, s: 12 });
+      g += ln('M455 90 C 500 90, 500 160, 480 168', G, 3) + arrow(486, 150, 480, 168, G) + T(520, 128, '③ 잠금', { c: G, s: 12 });
+      g += T(270, 160, '와이파이에 닿기 전에 이미 가방!', { c: G, s: 13, bg: 'var(--room)' });
+      g += ln('M530 200 C 560 200, 580 226, 600 228', G, 3);
+      g += safe(600, 140, 150, 72) + rect(612, 150, 100, 22, { r: 2, f: 'var(--label)' }) + T(662, 166, '송장: 통로 끝', { s: 10, bg: 'transparent' }) + T(675, 112, '가방만 보임', { c: G, s: 11 });
     }
     $('g5').innerHTML = g; $('say5').innerHTML = SAY5[n];
   }
-  ['n0', 'n1', 'n2'].forEach((id, i) => $(id).addEventListener('click', () => { n = i; draw5(); }));
+  ['n0', 'n1'].forEach((id, i) => $(id).addEventListener('click', () => { n = i; draw5(); }));
   draw5();
 </script>
 </body>
