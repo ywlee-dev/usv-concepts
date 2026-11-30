@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VPN — 남의 길로 잠긴 상자 보내기</title>
+<title>VPN — 엽서 · 봉투 · 금고 가방</title>
 <style>
   :root {
     --bg: #fafaf8; --card: #ffffff; --text: #1f1f1d; --muted: #6b6a65; --line: #d8d6ce;
     --link: #185FA5; --accent: #D85A30; --accent2: #BA7517; --ok: #1D9E75; --bad: #d63b3b; --chip-on: #fbe9e2;
-    --sea: #eef3f7; --wall: #8a877e; --room: #f4f1e8; --road: #b9b6ad; --paper: #fffdf5;
-    --skin: #f2c9a0; --sleeve: #7f9cc0; --spy: #8a6fb0; --wood: #c58d4e; --gold: #d9a21b; --awn: #e7b9a6;
+    --sea: #eef3f7; --wall: #8a877e; --room: #f4f1e8; --road: #b9b6ad; --paper: #fffdf5; --env: #e9eef7;
+    --skin: #f2c9a0; --sleeve: #7f9cc0; --spy: #8a6fb0; --bag: #6b4a2e; --gold: #d9a21b; --awn: #e7b9a6; --https: #2f6fb0;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #1c1c1a; --card: #262624; --text: #ecebe6; --muted: #a8a69e; --line: #44443f;
       --link: #85B7EB; --chip-on: #4a2c22; --ok: #4cc79e; --bad: #ef6b6b; --sea: #22303b; --wall: #77746c; --room: #302f2b;
-      --road: #55534d; --paper: #3a3830; --skin: #c99a72; --sleeve: #5a7090; --spy: #8f7ab8; --wood: #a0713e; --awn: #7a4a3a; }
+      --road: #55534d; --paper: #3a3830; --env: #2e3a4c; --skin: #c99a72; --sleeve: #5a7090; --spy: #8f7ab8; --bag: #8a6240; --awn: #7a4a3a; --https: #7fb0e0; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 "Pretendard", "Malgun Gothic", system-ui, sans-serif; }
@@ -29,7 +29,7 @@
   .panel p { margin: 6px 4px 2px; font-size: 15px; }
   .panel p b { color: var(--accent); }
   .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
-  .buttons .cap { font-size: 15px; color: var(--muted); margin-right: 4px; min-width: 64px; }
+  .buttons .cap { font-size: 15px; color: var(--muted); margin-right: 4px; }
   button { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); cursor: pointer; }
   button:hover { border-color: var(--muted); }
   button[aria-pressed="true"] { border-color: var(--accent); background: var(--chip-on); font-weight: 600; }
@@ -41,6 +41,7 @@
   th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
   th { color: var(--muted); font-weight: 500; }
   th:first-child, td:first-child { white-space: nowrap; }
+  tr.on td { background: var(--chip-on); }
   .note { font-size: 14px; color: var(--muted); }
   .check { border: 1px dashed var(--accent2); border-radius: 8px; padding: 10px 12px; font-size: 15px; margin-top: 12px; }
   .check > b:first-child { color: var(--accent2); }
@@ -53,6 +54,7 @@
     .comic { grid-template-columns: 1fr; }
     .fig svg { min-width: 600px; }
     .fig-hint { display: block; font-size: 13px; color: var(--muted); text-align: center; margin: 4px 0 0; }
+    .formula { grid-template-columns: 1fr; } .formula .op { text-align: left; }
     table { font-size: 14px; } th, td { padding: 6px; }
   }
 </style>
@@ -60,91 +62,121 @@
 <body>
 <main>
   <p class="note"><a href="index.html">← 네트워크 목록</a> · 이웃: <a href="00-why.html">00 왜 필요한가</a> · <a href="04-usv-system.html">04 무인선 구성도</a></p>
-  <h1>🔒 VPN — 남의 길로 잠긴 상자 보내기</h1>
-  <p class="lead">카페 와이파이 같은 <b>남의 네트워크</b>를 써도 내 편지가 안 보이는 이유, 그리고 몸은 카페인데 <b>회사 안에 있는 것처럼</b> 되는 이유.</p>
+  <h1>🔒 VPN — 엽서 · 봉투 · 금고 가방</h1>
+  <p class="lead">인터넷은 원래 <b>엽서</b>였다. 거기에 <b>봉투(https)</b>를 씌우고, 그 위에 <b>금고 가방(VPN)</b>을 한 겹 더 씌운다. 잠그는 건 <b>나</b>, 길은 <b>나르기만</b>, 여는 건 <b>도착한 곳</b>.</p>
 
   <h2 style="border-top:0;margin-top:8px;padding-top:0">0. 네 컷으로 보기</h2>
   <div class="comic" id="comic"></div>
 
-  <h2>0+. 직접 눌러 보기</h2>
+  <h2>1. 한 겹씩 씌워 보기</h2>
+  <p>버튼을 눌러 겹을 하나씩 더해 보세요. 길에 선 사람(카페 공유기 주인 · 통신사)에게 <b>무엇이 보이는지</b>, <b>어디서 열리는지</b>가 바뀝니다.</p>
   <div class="card">
     <div class="fig">
-    <svg id="scene" viewBox="0 0 780 320" role="img" aria-labelledby="t1 d1">
-      <title id="t1">카페에서 VPN 을 끄고 켤 때, 통로 끝이 회사일 때와 일본 VPN 서버일 때</title>
-      <desc id="d1">왼쪽 카페에 나와 노트북, 카페 공유기, 엿보는 사람. 가운데 통신사 길. 오른쪽 끝에 회사 또는 일본 VPN 서버와 게임 서버. VPN 을 끄면 엽서가 그대로 보이고, 켜면 잠긴 상자만 보인다. 상자는 통로 끝에서 열린다.</desc>
-      <g id="live"></g>
+    <svg viewBox="0 0 780 300" role="img" aria-labelledby="t1 d1">
+      <title id="t1">잠금 없음, https, https 와 VPN 일 때 길에서 보이는 것과 여는 곳</title>
+      <desc id="d1">왼쪽 카페의 나, 가운데 길과 길에 선 사람, 오른쪽에 통로 끝과 목적지. 잠금 없음이면 엽서가 다 보이고, https 면 봉투의 받는 곳만 보이고, VPN 까지 켜면 금고 가방만 보인다. 가방은 통로 끝에서, 봉투는 목적지에서 열린다.</desc>
+      <g id="s1"></g>
     </svg>
     </div>
     <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
-    <div class="buttons"><span class="cap">VPN</span><button id="vOff" aria-pressed="true">끔 (엽서)</button><button id="vOn" aria-pressed="false">켬 (잠긴 상자)</button></div>
-    <div class="buttons"><span class="cap">가려는 곳</span><button id="eCo" aria-pressed="true">🏢 회사 안 서버</button><button id="eJp" aria-pressed="false">🎮 일본 게임 서버</button></div>
-    <p class="say" id="say"></p>
+    <div class="buttons"><span class="cap">씌운 겹</span><button id="l0" aria-pressed="true">📮 잠금 없음 (옛날)</button><button id="l1" aria-pressed="false">📩 + 봉투 (https)</button><button id="l2" aria-pressed="false">💼 + 금고 가방 (VPN)</button></div>
+    <p class="say" id="say1"></p>
+    <table id="tb1">
+      <tr><th>겹</th><th>길에서 보이는 것</th><th>여는 곳</th></tr>
+      <tr><td>📮 잠금 없음</td><td>받는 곳 + 내용</td><td>(잠금 없음)</td></tr>
+      <tr><td>📩 https</td><td>받는 곳만</td><td>목적지가 봉투를 연다</td></tr>
+      <tr><td>💼 https + VPN</td><td>"통로 끝으로 가는 가방"뿐</td><td>통로 끝이 가방 → 목적지가 봉투</td></tr>
+    </table>
   </div>
-  <p class="note">설명을 돕기 위한 단순한 그림이다. "아이디 yw…" 같은 글자는 그림용이다.</p>
+  <p class="note">설명을 돕기 위한 단순한 그림이다. "naver · 아이디 yw…" 같은 글자는 그림용이다.</p>
 
-  <h2>1. 무엇인가</h2>
-  <div class="formula">
-    <span>남의 길 (카페 · 통신사)</span><span class="op">+</span><span>잠긴 상자</span><span class="op">=</span><span class="v">VPN 통로</span>
+  <h2>1+. 가방에는 주소가 없는데 어떻게 도착하나?</h2>
+  <p>가방에도 <b>주소(송장)</b>가 있다. 다만 적힌 주소가 진짜 목적지가 아니라 <b>통로 끝</b>이다. 주소가 없어진 게 아니라 <b>두 개로 나뉜</b> 것.</p>
+  <div class="card">
+    <div class="fig">
+    <svg viewBox="0 0 780 230" role="img" aria-labelledby="t3 d3">
+      <title id="t3">금고 가방의 겉 주소와 봉투의 속 주소</title>
+      <desc id="d3">금고 가방 겉 송장에는 통로 끝 주소, 가방 안 봉투에는 naver 주소. 길은 겉 송장만 보고 통로 끝으로 나르고, 통로 끝이 가방을 열어 봉투 주소를 보고 naver 로 보내고, naver 가 봉투를 열어 읽는다.</desc>
+      <g id="s3"></g>
+    </svg>
+    </div>
+    <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
+    <ol>
+      <li><b>길(카페 · 통신사)</b>: 가방 송장의 <b>"통로 끝"</b>만 보고 거기로 나른다. 그것만 알아도 배달할 수 있다.</li>
+      <li><b>통로 끝</b>: 가방을 열면 봉투가 나온다. 봉투 겉면의 <b>"받는 곳: naver"</b>를 보고 다시 보낸다.</li>
+      <li><b>naver</b>: 봉투를 열어 내용을 읽는다.</li>
+    </ol>
+    <table>
+      <tr><th>주소</th><th>어디 적혀 있나</th><th>누가 보나</th></tr>
+      <tr><td>겉 주소 (통로 끝)</td><td>💼 가방 송장</td><td>길에 선 사람 누구나</td></tr>
+      <tr><td>속 주소 (naver)</td><td>📩 봉투 겉면, 가방 안</td><td>가방을 연 통로 끝만</td></tr>
+    </table>
   </div>
-  <p><b>VPN</b> = Virtual Private Network, "가상의 내 전용 길". 진짜 내 길을 깔지 않고 <b>남의 길 위에 잠긴 통로</b>를 낸 것이다. 통로 안의 편지는 길 주인에게 상자로만 보인다.</p>
 
-  <h2>2. 그림에서 일어나는 일</h2>
+  <h2>2. 회사로 말하면 — 출장 간 직원의 서류</h2>
+  <p>출장 간 내가 카페에서 본사 부서로 서류를 보낸다.</p>
   <ol>
-    <li><b>잠근다</b> — 내 노트북의 VPN 프로그램이 편지를 상자에 넣고 잠근다.</li>
-    <li><b>나른다</b> — 카페 공유기와 통신사는 상자를 나르기만 한다. 안에 뭐가 들었는지, 최종으로 어디 가는지 모른다.</li>
-    <li><b>연다</b> — 통로 끝(회사 VPN 장비, 또는 VPN 회사 서버)이 열쇠로 연다.</li>
-    <li><b>거기 사람처럼</b> — 열린 편지는 통로 끝에서 출발한 것처럼 간다. 받는 쪽은 "회사 안 사람", "일본 사람"으로 본다.</li>
+    <li><b>내가</b> 서류를 봉투에 넣고(https), 그 봉투를 <b>회사 금고 가방</b>에 넣어 잠근다(VPN). 가방 열쇠는 <b>나와 본사 우편실</b> 둘만 있다.</li>
+    <li><b>퀵서비스</b>(카페 와이파이 · 통신사)는 가방을 들고 달리기만 한다. 열쇠가 없어 못 연다.</li>
+    <li><b>본사 우편실</b>(VPN 장비)이 가방을 열고, 사내 우편으로 <b>부서 방</b>(사내 서버)에 봉투를 놓는다.</li>
+    <li>부서 방이 봉투를 열어 읽는다. 사내 우편으로 왔으니 <b>회사 안 사람</b>이 보낸 것으로 받는다.</li>
   </ol>
+  <div class="formula">
+    <span>봉투 (https: 내용을 숨김)</span><span class="op">+</span><span>금고 가방 (VPN: 받는 곳까지 숨김)</span><span class="op">=</span><span class="v">두 겹</span>
+  </div>
+  <p class="note">VPN 이 없던 잠금을 새로 만든 게 아니다. 원래 다 보이던 길에 <b>한 겹을 더</b> 씌운 것. 열쇠는 언제나 <b>보내는 나 + 그 잠금의 끝</b> 둘만 가진다.</p>
 
-  <h2>3. 언제 쓰나</h2>
-  <table>
-    <tr><th>어디서</th><th>통로 끝</th><th>얻는 것</th></tr>
-    <tr><td>🏢 집 · 출장지</td><td>회사</td><td>회사 안 서버를 안쪽 번호로 쓴다. 배 ↔ 관제실도 이것.</td></tr>
-    <tr><td>☕ 카페 · 공항</td><td>VPN 회사 서버</td><td>남의 와이파이 주인이 내 편지를 못 본다.</td></tr>
-    <tr><td>🎮 게임 · 해외 서비스</td><td>다른 나라 VPN 서버</td><td>그 나라에서 온 것처럼 보인다. 내 집 주소도 숨는다.</td></tr>
-  </table>
-
-  <h2>4. 끔 vs 켬</h2>
-  <table>
-    <tr><th></th><th>VPN 끔</th><th>VPN 켬</th></tr>
-    <tr><td>길에서 보이는 것</td><td>📮 엽서: 받는 곳 · 내용</td><td>📦 상자: "VPN 서버로 가는 상자"뿐</td></tr>
-    <tr><td>받는 쪽이 보는 보낸 사람</td><td>카페 (한국)</td><td>통로 끝 (회사 · 일본 서버)</td></tr>
-    <tr><td>회사 안 서버</td><td>✋ 밖이라 못 들어감</td><td>✓ 안 사람처럼 들어감</td></tr>
-  </table>
-
-  <h2>5. 몸으로 해 보기 — 택배</h2>
-  <p>친구에게 쪽지를 보낸다. 그냥 엽서로 부치면 우체국 사람 누구나 읽는다. 대신 <b>자물쇠 달린 상자에 넣어 회사 우편실로</b> 보낸다. 우편실에만 열쇠가 있다. 우편실이 상자를 열어 사내 우편으로 친구 자리에 놓는다. 친구는 "회사 안에서 온 쪽지"로 받는다.</p>
-  <p>우체국 = 카페 · 통신사 (길만 빌려줌), 자물쇠 상자 = VPN, 우편실 = 통로 끝.</p>
+  <h2>3. VPN 은 어디에 달렸나</h2>
+  <p>잠그고 여는 <b>프로그램이 어디 들어 있느냐</b>의 차이다. 세 가지를 눌러 보세요. 🔒 = 잠그는 곳, 🔓 = 여는 곳.</p>
+  <div class="card">
+    <div class="fig">
+    <svg viewBox="0 0 780 250" role="img" aria-labelledby="t2 d2">
+      <title id="t2">VPN 을 잠그고 여는 장비 세 가지</title>
+      <desc id="d2">① 노트북의 VPN 프로그램이 잠그고 회사 공유기가 연다. ② 배의 라우터가 잠그고 관제실 라우터가 연다, 안쪽 기계에는 프로그램이 없다. ③ 폰의 VPN 앱이 잠그고 VPN 회사 서버가 연다.</desc>
+      <g id="s2"></g>
+    </svg>
+    </div>
+    <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
+    <div class="buttons"><span class="cap">모양</span><button id="w0" aria-pressed="true">① 노트북 ↔ 회사 공유기</button><button id="w1" aria-pressed="false">② 공유기 ↔ 공유기 (배)</button><button id="w2" aria-pressed="false">③ VPN 앱 ↔ VPN 회사</button></div>
+    <p class="say" id="say2"></p>
+  </div>
 
   <div class="check"><b>알아 둘 것</b>
-    <br>· 상자를 여는 <b>통로 끝은 다 본다</b>. 일반 VPN 이면 VPN 회사가 보는 셈이라, 믿을 수 있는 곳을 써야 한다.
-    <br>· 요즘 사이트는 대부분 <b>https</b>라 내용은 원래 잠겨 있다. VPN 은 거기에 <b>어디로 가는지</b>까지 숨겨 준다.
-    <br>· 게임에서 다른 나라 서버로 가면 길이 길어져서 <b>느려질(핑이 오를)</b> 수 있다. 서비스 약관이 VPN 을 막기도 한다.
+    <br>· 통로 끝은 가방을 여니까 <b>받는 곳</b>을 본다. 일반 VPN 앱이면 VPN 회사가 그 자리라, 믿을 수 있는 곳을 써야 한다.
+    <br>· 통로 끝에서 목적지까지는 VPN 가방이 없다. 그 구간은 <b>https 봉투</b>가 지킨다.
+    <br>· 게임에서 다른 나라 VPN 서버를 쓰면 게임은 "그 나라에서 왔네"로 본다. 대신 길이 길어져 <b>느려질(핑이 오를)</b> 수 있다.
+    <br>· 우리 배: 04 구성도에서 배의 <b>이중화 라우터</b>와 관제실이 VPN 으로 이어져 있으니 ② 모양으로 보인다. <b>어느 장비가 가방을 여는지</b>(관제실 라우터인지 따로 둔 VPN 장비인지)는 자료에 없다 — 군산에서 물어볼 것.
   </div>
 
-  <h2>6. 배와 연결하면</h2>
-  <p><a href="00-why.html">00</a>의 ⑦ "먼 곳과 한 집처럼"과 <a href="04-usv-system.html">04</a> 구성도의 <b>VPN 통로</b>가 이 그림의 회사 쪽이다. 배는 LTE · 스타링크라는 <b>남의 길</b>을 빌려 관제실과 잠긴 통로로 잇는다. 그래서 관제실이 배 안 기계를 안쪽 번호(192.168.0.○)로 부를 수 있다.</p>
+  <h2>4. 배와 연결하면</h2>
+  <p><a href="00-why.html">00</a>의 ⑦ "먼 곳과 한 집처럼"과 <a href="04-usv-system.html">04</a> 구성도의 <b>VPN 통로</b>가 3절의 ② 모양이다. 배는 LTE · 스타링크라는 <b>남의 길</b>을 빌리고, 라우터끼리 가방을 잠그고 연다. 그래서 관제실이 배 안 기계를 안쪽 번호(192.168.0.○)로 부를 수 있다.</p>
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
-  const G = 'var(--ok)', R = 'var(--bad)', M = 'var(--muted)';
+  const G = 'var(--ok)', R = 'var(--bad)', M = 'var(--muted)', H = 'var(--https)';
 
-  // ── 부품 (x, y = 발끝 · 왼쪽 위 등, 좌표는 그림용) ──
+  // ── 부품 (좌표는 그림용) ──
   const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 11}" font-weight="${o.w || 700}" fill="${o.c || 'var(--text)'}" style="paint-order:stroke;stroke:var(--sea);stroke-width:3px">${t}</text>`;
   const person = (x, y, c, o = {}) => {
-    const op = o.ghost ? ' opacity=".45" stroke-dasharray="3 2"' : '';
-    let g = `<g${op}><path d="M${x - 5} ${y} L${x - 4} ${y - 14} M${x + 5} ${y} L${x + 4} ${y - 14}" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>`;
+    let g = `<g><path d="M${x - 5} ${y} L${x - 4} ${y - 14} M${x + 5} ${y} L${x + 4} ${y - 14}" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>`;
     g += `<rect x="${x - 11}" y="${y - 38}" width="22" height="26" rx="8" fill="${c}" stroke="var(--text)" stroke-width="1.5"/>`;
     g += `<circle cx="${x}" cy="${y - 48}" r="10" fill="var(--skin)" stroke="var(--text)" stroke-width="1.5"/>`;
     if (o.spy) g += `<circle cx="${x - 4}" cy="${y - 49}" r="3" fill="#fff" stroke="var(--text)"/><circle cx="${x + 4}" cy="${y - 49}" r="3" fill="#fff" stroke="var(--text)"/><circle cx="${x - 5}" cy="${y - 49}" r="1.4" fill="#111"/><circle cx="${x + 3}" cy="${y - 49}" r="1.4" fill="#111"/>`;
     else g += `<circle cx="${x - 3}" cy="${y - 49}" r="1.3" fill="#111"/><circle cx="${x + 3}" cy="${y - 49}" r="1.3" fill="#111"/><path d="M${x - 3} ${y - 44} Q${x} ${y - 42} ${x + 3} ${y - 44}" stroke="#111" fill="none"/>`;
     return g + '</g>';
   };
-  const laptop = (x, y, o = {}) => `<g${o.ghost ? ' opacity=".5"' : ''}><rect x="${x}" y="${y - 22}" width="32" height="20" rx="2" fill="var(--card)" stroke="var(--text)" stroke-width="1.5"${o.ghost ? ' stroke-dasharray="3 2"' : ''}/><rect x="${x - 4}" y="${y - 2}" width="40" height="4" rx="1" fill="var(--text)"/></g>`;
-  const router = (x, y, label) => `<path d="M${x + 12} ${y} V${y - 12} M${x + 40} ${y} V${y - 12}" stroke="var(--text)" stroke-width="2"/><rect x="${x}" y="${y}" width="52" height="22" rx="4" fill="var(--card)" stroke="var(--accent2)" stroke-width="2"/><circle cx="${x + 10}" cy="${y + 11}" r="2" fill="var(--ok)"/><circle cx="${x + 18}" cy="${y + 11}" r="2" fill="var(--ok)"/>` + (label ? T(x + 26, y + 36, label, { s: 10, c: M }) : '');
-  const postcard = (x, y, l1, l2) => `<g><rect x="${x}" y="${y}" width="78" height="40" rx="2" fill="var(--paper)" stroke="var(--text)" stroke-width="1.5"/><rect x="${x + 62}" y="${y + 4}" width="12" height="12" fill="var(--accent)" opacity=".7"/><text x="${x + 5}" y="${y + 16}" font-size="9" font-weight="700" fill="var(--text)">${l1}</text><text x="${x + 5}" y="${y + 31}" font-size="9" fill="var(--text)">${l2}</text></g>`;
-  const lockbox = (x, y) => `<g><rect x="${x}" y="${y}" width="48" height="34" rx="3" fill="var(--wood)" stroke="var(--text)" stroke-width="1.5"/><path d="M${x} ${y + 10} H${x + 48}" stroke="var(--text)" opacity=".4"/><path d="M${x + 18} ${y + 14} V${y + 9} a6 6 0 0 1 12 0 V${y + 14}" fill="none" stroke="var(--text)" stroke-width="2"/><rect x="${x + 15}" y="${y + 14}" width="18" height="14" rx="2" fill="var(--gold)" stroke="var(--text)"/></g>`;
-  const openbox = (x, y) => `<g><rect x="${x + 14}" y="${y - 16}" width="26" height="20" fill="var(--paper)" stroke="var(--text)" transform="rotate(-8 ${x + 27} ${y - 6})"/><rect x="${x}" y="${y}" width="48" height="30" rx="3" fill="var(--wood)" stroke="var(--text)" stroke-width="1.5"/><path d="M${x} ${y} L${x - 10} ${y - 12} M${x + 48} ${y} L${x + 58} ${y - 12}" stroke="var(--wood)" stroke-width="5" stroke-linecap="round"/><text x="${x + 24}" y="${y + 21}" text-anchor="middle" font-size="11">🔓</text></g>`;
+  const laptop = (x, y) => `<rect x="${x}" y="${y - 22}" width="32" height="20" rx="2" fill="var(--card)" stroke="var(--text)" stroke-width="1.5"/><rect x="${x - 4}" y="${y - 2}" width="40" height="4" rx="1" fill="var(--text)"/>`;
+  const phone = (x, y) => `<rect x="${x}" y="${y - 34}" width="20" height="34" rx="4" fill="var(--card)" stroke="var(--text)" stroke-width="1.5"/><circle cx="${x + 10}" cy="${y - 5}" r="2" fill="var(--muted)"/>`;
+  const router = (x, y, o = {}) => `<path d="M${x + 12} ${y} V${y - 12} M${x + 40} ${y} V${y - 12}" stroke="var(--text)" stroke-width="2"/><rect x="${x}" y="${y}" width="52" height="22" rx="4" fill="var(--card)" stroke="${o.c || 'var(--accent2)'}" stroke-width="${o.c ? 3 : 2}"/><circle cx="${x + 10}" cy="${y + 11}" r="2" fill="var(--ok)"/><circle cx="${x + 18}" cy="${y + 11}" r="2" fill="var(--ok)"/>`;
+  const box = (x, y, w, h, t) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="var(--card)" stroke="var(--text)" stroke-width="1.2"/>${T(x + w / 2, y + h / 2 + 4, t, { s: 10 })}`;
+  const server = (x, y, w, label, o = {}) => `<g${o.fade ? ' opacity=".3"' : ''}><rect x="${x}" y="${y}" width="${w}" height="46" rx="4" fill="var(--card)" stroke="${o.c || 'var(--text)'}" stroke-width="${o.c ? 2.5 : 1.5}"/>${[11, 23, 35].map((d) => `<path d="M${x + 6} ${y + d} H${x + w - 14}" stroke="var(--muted)"/><circle cx="${x + w - 8}" cy="${y + d}" r="2" fill="var(--ok)"/>`).join('')}${label ? T(x + w / 2, y + 60, label, { s: 10 }) : ''}</g>`;
+  // 엽서: 받는 곳 · 내용이 다 보인다
+  const postcard = (x, y, to = '받는 곳: naver', body = '아이디 yw…') => `<g><rect x="${x}" y="${y}" width="78" height="40" rx="2" fill="var(--paper)" stroke="var(--text)" stroke-width="1.5"/><rect x="${x + 62}" y="${y + 4}" width="12" height="12" fill="var(--accent)" opacity=".7"/><text x="${x + 5}" y="${y + 16}" font-size="9" font-weight="700" fill="var(--text)">${to}</text><text x="${x + 5}" y="${y + 31}" font-size="9" fill="var(--text)">${body}</text></g>`;
+  // 봉투(https): 받는 곳만 보인다. 빨간 점 = 봉인
+  const envelope = (x, y, to = '받는 곳: naver', o = {}) => `<g><rect x="${x}" y="${y}" width="78" height="42" rx="2" fill="var(--env)" stroke="${H}" stroke-width="1.8"/>${o.open ? `<path d="M${x} ${y} L${x + 39} ${y - 18} L${x + 78} ${y}" fill="var(--env)" stroke="${H}" stroke-width="1.8"/>` : `<path d="M${x} ${y} L${x + 39} ${y + 20} L${x + 78} ${y}" fill="none" stroke="${H}" stroke-width="1.5"/><circle cx="${x + 39}" cy="${y + 20}" r="6" fill="var(--bad)"/>`}<text x="${x + 39}" y="${y + 36}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">${to}</text></g>`;
+  // 금고 가방(VPN): 겉에는 "통로 끝으로"만
+  const bag = (x, y, o = {}) => `<g><path d="M${x + 18} ${y} V${y - 8} H${x + 42} V${y}" fill="none" stroke="var(--text)" stroke-width="3"/><rect x="${x}" y="${y}" width="60" height="40" rx="5" fill="var(--bag)" stroke="var(--text)" stroke-width="1.5"/>${o.open ? `<text x="${x + 30}" y="${y + 26}" text-anchor="middle" font-size="15">🔓</text>` : `<rect x="${x + 22}" y="${y + 14}" width="16" height="14" rx="2" fill="var(--gold)" stroke="var(--text)"/><path d="M${x + 25} ${y + 14} V${y + 10} a5 5 0 0 1 10 0 V${y + 14}" fill="none" stroke="var(--text)" stroke-width="1.8"/>`}${o.label ? T(x + 30, y + 54, o.label, { s: 9, c: M }) : ''}</g>`;
+  const key = (x, y, c) => `<g><circle cx="${x}" cy="${y}" r="5" fill="none" stroke="${c}" stroke-width="2.5"/><path d="M${x + 5} ${y} H${x + 18} M${x + 14} ${y} V${y + 5} M${x + 18} ${y} V${y + 5}" stroke="${c}" stroke-width="2.5"/></g>`;
   const bubble = (x, y, w, lines, tx, ty, c = 'var(--text)') => {
     const h = 12 + lines.length * 16, mx = Math.max(x + 14, Math.min(tx, x + w - 14)), by = ty < y ? y : y + h;
     let g = `<path d="M${mx - 7} ${by} L${tx} ${ty} L${mx + 7} ${by}" fill="var(--card)" stroke="${c}" stroke-width="1.5"/>`;
@@ -152,97 +184,142 @@
     g += `<path d="M${mx - 6} ${by} H${mx + 6}" stroke="var(--card)" stroke-width="3"/>`;
     return g + lines.map((t, i) => `<text x="${x + w / 2}" y="${y + 20 + i * 16}" text-anchor="middle" font-size="12" font-weight="${i ? 500 : 700}" fill="${c}">${t}</text>`).join('');
   };
-  const house = (x, y, w, h, label, o = {}) => `<g${o.fade ? ' opacity=".35"' : ''}><path d="M${x - 8} ${y} L${x + w / 2} ${y - 34} L${x + w + 8} ${y}" fill="none" stroke="var(--wall)" stroke-width="4" stroke-linejoin="round"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--room)" stroke="var(--wall)" stroke-width="3"/>${T(x + 10, y + 18, label, { a: 'start', s: 12 })}</g>`;
-  const cafe = (x, y, w, h) => {
+  const house = (x, y, w, h, label) => `<g><path d="M${x - 8} ${y} L${x + w / 2} ${y - 28} L${x + w + 8} ${y}" fill="none" stroke="var(--wall)" stroke-width="4" stroke-linejoin="round"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--room)" stroke="var(--wall)" stroke-width="3"/>${T(x + 8, y + 17, label, { a: 'start', s: 12 })}</g>`;
+  const cafe = (x, y, w, h, label = '☕ 카페의 나') => {
     let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--room)" stroke="var(--wall)" stroke-width="3"/>`;
-    for (let i = 0; i < w; i += 20) g += `<path d="M${x + i} ${y} h20 v14 a10 10 0 0 1 -20 0 z" fill="${(i / 20) % 2 ? 'var(--card)' : 'var(--awn)'}" stroke="var(--wall)"/>`;
-    return g + T(x + 10, y + 42, '☕ 카페 (남의 와이파이)', { a: 'start', s: 12 });
+    for (let i = 0; i + 20 <= w; i += 20) g += `<path d="M${x + i} ${y} h20 v12 a10 10 0 0 1 -20 0 z" fill="${(i / 20) % 2 ? 'var(--card)' : 'var(--awn)'}" stroke="var(--wall)"/>`;
+    return g + T(x + 8, y + 38, label, { a: 'start', s: 12 });
   };
-  const server = (x, y, w, label, o = {}) => `<g${o.fade ? ' opacity=".35"' : ''}><rect x="${x}" y="${y}" width="${w}" height="50" rx="4" fill="var(--card)" stroke="var(--text)" stroke-width="1.5"/>${[12, 24, 36].map((d) => `<path d="M${x + 6} ${y + d} H${x + w - 14}" stroke="var(--muted)"/><circle cx="${x + w - 8}" cy="${y + d}" r="2" fill="var(--ok)"/>`).join('')}${T(x + w / 2, y + 64, label, { s: 10 })}</g>`;
-  const road = (x1, x2, y) => `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="18" fill="var(--road)"/><path d="M${x1} ${y + 9} H${x2}" stroke="var(--card)" stroke-width="2" stroke-dasharray="10 8"/>`;
+  const road = (x1, x2, y) => `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="16" fill="var(--road)"/><path d="M${x1} ${y + 8} H${x2}" stroke="var(--card)" stroke-width="2" stroke-dasharray="10 8"/>`;
   const tube = (d, w = 24) => `<path d="${d}" fill="none" stroke="var(--ok)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity=".22"/><path d="${d}" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>`;
   const ln = (d, c, w = 2, dash = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
-  const wifi = (x, y) => [8, 14].map((r) => `<path d="M${x - r} ${y - r * .6} A${r} ${r} 0 0 1 ${x + r} ${y - r * .6}" fill="none" stroke="var(--muted)" stroke-width="1.5"/>`).join('');
+  // 이름표: 글자 수로 폭을 어림한다 (한글 ≈ 11px)
+  const badge = (x, y, t, c) => `<rect x="${x - 4}" y="${y - 13}" width="${[...t].length * 11 + 8}" height="19" rx="9" fill="var(--card)" stroke="${c}" stroke-width="1.5"/>${T(x + [...t].length * 5.5, y + 1, t, { c, s: 11 })}`;
   const num = (n) => `<circle cx="16" cy="16" r="12" fill="var(--accent)"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${n}</text>`;
 
-  // ── 0. 네 컷 (viewBox 320 × 200) ──
+  // ── 0. 네 컷 (320 × 200) ──
   const PANELS = [
-    { cap: '<b>엽서로 보내면</b> — 남의 와이파이는 남의 우체통. 엽서는 누구나 읽는다.',
-      svg: () => cafe(0, 0, 320, 200) + `<path d="M20 160 H110" stroke="var(--wall)" stroke-width="3"/>` + person(40, 196, 'var(--sleeve)') + laptop(64, 158)
-        + router(150, 70) + ln('M84 140 C 110 120, 140 110, 160 96', M, 1.5, '3 3') + postcard(108, 104, '받는 곳: 회사', '아이디 yw…')
-        + person(276, 196, 'var(--spy)', { spy: true }) + bubble(190, 62, 124, ['다 보인다~ 😏'], 268, 136) + num(1) },
-    { cap: '<b>VPN 을 켜면</b> — 프로그램이 편지를 잠긴 상자에 넣는다.',
-      svg: () => `<path d="M20 160 H110" stroke="var(--wall)" stroke-width="3"/>` + person(40, 196, 'var(--sleeve)') + laptop(64, 158)
-        + bubble(14, 36, 140, ['잠가서 보내자 🔒'], 40, 136)
-        + postcard(196, 34, '받는 곳: 회사', '아이디 yw…') + ln('M235 80 V108', 'var(--accent)', 2.5) + `<path d="M229 102 L235 112 L241 102" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`
-        + lockbox(211, 120) + T(235, 172, 'VPN 프로그램이 잠금', { s: 11, c: G }) + num(2) },
-    { cap: '<b>길은 상자만 나른다</b> — 카페 · 통신사는 길만 빌려준다.',
-      svg: () => router(26, 54, '카페 공유기') + road(0, 320, 112) + tube('M0 121 H320', 30) + lockbox(140, 104)
-        + T(270, 100, '길만 빌려줌', { c: M }) + person(62, 196, 'var(--spy)', { spy: true })
-        + bubble(110, 150, 196, ['상자네… 뭐가 들었지? 🤷'], 74, 150) + num(3) },
-    { cap: '<b>통로 끝에서 열린다</b> — 몸은 카페, 네트워크는 회사 안.',
-      svg: () => house(150, 60, 160, 134, '🏢 회사') + tube('M0 160 H176', 26) + T(40, 186, '← 카페의 나', { c: M, s: 10 })
-        + openbox(162, 160) + laptop(236, 186, { ghost: true }) + person(292, 194, 'var(--sleeve)', { ghost: true })
-        + server(196, 76, 44, '사내 서버') + ln('M250 162 L222 146', G, 2)
-        + bubble(10, 20, 140, ['회사 안 사람처럼', '들어왔다 ✓'], 172, 140, G) + num(4) },
+    { cap: '<b>옛날 인터넷 = 엽서</b> — 잠금이 없어서 길에 선 사람이 받는 곳도 내용도 다 읽는다.',
+      svg: () => road(0, 320, 150) + person(36, 196, 'var(--sleeve)') + ln('M56 156 C 80 136, 100 130, 118 126', M, 1.5, '3 3') + postcard(120, 100)
+        + person(270, 140, 'var(--spy)', { spy: true }) + bubble(150, 10, 160, ['다 보인다~ 😏'], 262, 80) + num(1) },
+    { cap: '<b>https = 봉투</b> — 내용은 봉해졌다. 그래도 겉면의 <b>받는 곳</b>은 보인다.',
+      svg: () => road(0, 320, 150) + person(36, 196, 'var(--sleeve)') + envelope(120, 100)
+        + person(270, 140, 'var(--spy)', { spy: true }) + bubble(110, 10, 200, ['naver 가는구나.', '내용은 봉해서 몰라'], 262, 80) + num(2) },
+    { cap: '<b>VPN = 금고 가방</b> — <b>내가</b> 봉투째 가방에 넣고 잠근다. 길에선 가방만 보인다.',
+      svg: () => tube('M60 158 H320', 28) + person(36, 196, 'var(--sleeve)') + envelope(66, 30) + ln('M105 76 V96', 'var(--accent)', 2.5) + `<path d="M99 90 L105 100 L111 90" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`
+        + bag(75, 116) + person(270, 140, 'var(--spy)', { spy: true }) + bubble(160, 10, 150, ['가방이네? 🤷', '어디 가는지도 몰라'], 262, 80) + num(3) },
+    { cap: '<b>도착한 곳이 차례로 연다</b> — 통로 끝이 가방을, 목적지가 봉투를. 열쇠는 그 둘만.',
+      svg: () => tube('M0 160 H70', 26) + bag(30, 140, { open: true }) + key(34, 194, G) + T(60, 124, '① 통로 끝', { c: G })
+        + ln('M92 160 H186', H, 2.5) + envelope(96, 70, '받는 곳: naver', { open: true })
+        + `<rect x="186" y="40" width="126" height="150" fill="var(--room)" stroke="var(--wall)" stroke-width="3"/>` + T(249, 62, '② 목적지', { c: H })
+        + `<rect x="204" y="104" width="92" height="40" rx="2" fill="var(--paper)" stroke="var(--text)"/><text x="250" y="129" text-anchor="middle" font-size="10" fill="var(--text)">아이디 yw… 읽음</text>` + key(232, 170, H) + num(4) },
   ];
   $('comic').innerHTML = PANELS.map((p, i) => `<div class="panel"><svg viewBox="0 0 320 200" role="img" aria-label="${i + 1}컷"></svg><p>${p.cap}</p></div>`).join('');
   [...$('comic').querySelectorAll('svg')].forEach((s, i) => { s.innerHTML = PANELS[i].svg(); });
 
-  // ── 0+. 눌러 보는 그림 (viewBox 780 × 320) ──
-  let vpn = false, end = 'co';
-  const SAY = {
-    'off-co': '<b>VPN 끔 → 회사</b>: 엽서가 그대로 간다. 엿보는 사람이 <b>받는 곳과 내용</b>을 다 읽는다. 회사 문은 <b>밖에서 온 편지</b>라서 안 열어 준다.',
-    'off-jp': '<b>VPN 끔 → 일본 게임</b>: 게임 서버가 보는 보낸 사람은 <b>한국 카페</b>. "일본 전용"이라 못 들어간다.',
-    'on-co': '<b>VPN 켬 → 회사</b>: 길에는 <b>잠긴 상자</b>만 보인다. 회사 VPN 장비가 상자를 열고, 내 노트북이 <b>회사 안에 앉은 것처럼</b> 사내 서버를 쓴다.',
-    'on-jp': '<b>VPN 켬 → 일본 게임</b>: 상자는 <b>일본 VPN 서버</b>에서 열린다. 거기서 게임 서버로 가니까 게임은 "일본에서 왔네"로 본다. 내 집 주소는 안 보인다.',
-  };
-  function draw() {
-    $('vOff').setAttribute('aria-pressed', !vpn); $('vOn').setAttribute('aria-pressed', vpn);
-    $('eCo').setAttribute('aria-pressed', end === 'co'); $('eJp').setAttribute('aria-pressed', end === 'jp');
-    let g = `<path d="M0 300 H780" stroke="var(--wall)" stroke-width="2"/>`;
-    // 오른쪽 끝 건물
-    if (end === 'co') g += house(570, 110, 196, 190, '🏢 회사') + `<rect x="566" y="236" width="8" height="64" fill="${vpn ? 'var(--ok)' : 'var(--wall)'}"/>` + server(690, 150, 50, '사내 서버');
-    else g += server(556, 150, 62, 'VPN 서버 (일본)', { fade: !vpn }) + house(648, 120, 120, 180, '🎮 게임 서버') + T(708, 160, '(일본 전용)', { s: 10, c: M }) + server(684, 190, 50, '');
-    // 길과 카페
-    g += road(230, 556, 200) + T(395, 238, '통신사 길 (인터넷)', { c: M });
-    g += cafe(10, 90, 220, 210) + `<path d="M28 268 H120" stroke="var(--wall)" stroke-width="3"/>` + person(46, 300, 'var(--sleeve)') + laptop(72, 266) + wifi(88, 238);
-    g += router(140, 150, '카페 공유기') + ln('M192 161 C 215 165, 220 205, 232 209', M, 2);
-    g += person(196, 300, 'var(--spy)', { spy: true });
-    if (!vpn) {
-      g += ln('M96 246 C 120 215, 140 180, 150 172', M, 1.5, '3 3');
-      g += postcard(320, 150, end === 'co' ? '받는 곳: 회사' : '받는 곳: 게임', '아이디 yw…');
-      g += bubble(14, 10, 270, ['📮 엽서네! 받는 곳 · 내용 다 보인다~', end === 'co' ? '"회사로 가는구나, 아이디는 yw…"' : '"게임 하러 가는구나"'], 196, 240, R);
-      if (end === 'co') {
-        g += ln('M556 209 H562', R, 3) + T(450, 282, '✋ 밖에서 온 편지는 못 들어와', { c: R }) + T(546, 196, '✕', { c: R, s: 20 });
-        g += bubble(560, 14, 206, ['회사 문: 바깥 손님이네', '안 열어 줌 ✕'], 600, 108, R);
-      } else {
-        g += ln('M556 209 C 600 209, 620 220, 648 220', R, 3, '5 4');
-        g += bubble(540, 14, 230, ['한국 카페에서 왔네?', '일본 전용이라 입장 불가 ✕'], 708, 86, R);
-      }
+  // ── 1. 한 겹씩 (780 × 300) ──
+  let layer = 0;
+  const SAY1 = [
+    '<b>잠금 없음</b>: 엽서 그대로 간다. 길에 선 사람이 <b>받는 곳(naver)</b>도 <b>내용(아이디)</b>도 읽는다. 열 필요조차 없다.',
+    '<b>+ 봉투(https)</b>: 내 브라우저가 봉하고, <b>목적지(naver)</b>만 연다. 길에서는 <b>받는 곳</b>만 보인다. 주소창의 🔒 표시가 이것.',
+    '<b>+ 금고 가방(VPN)</b>: <b>내 노트북</b>이 봉투째 가방에 넣어 잠근다. 길에서는 "통로 끝으로 가는 가방"만 보인다. <b>통로 끝</b>이 가방을 열고, 봉투는 그대로 <b>목적지</b>까지 가서 열린다.',
+  ];
+  function draw1() {
+    ['l0', 'l1', 'l2'].forEach((id, i) => $(id).setAttribute('aria-pressed', i === layer));
+    [...$('tb1').rows].forEach((r, i) => r.classList.toggle('on', i === layer + 1));
+    let g = `<path d="M0 290 H780" stroke="var(--wall)" stroke-width="2"/>`;
+    g += cafe(10, 110, 150, 180) + `<path d="M24 258 H110" stroke="var(--wall)" stroke-width="3"/>` + person(40, 290, 'var(--sleeve)') + laptop(66, 256);
+    g += road(160, 590, 200) + T(372, 234, '길 (카페 공유기 · 통신사)', { c: M });
+    // 통로 끝 (VPN 일 때만 쓴다)
+    g += server(574, 120, 60, layer === 2 ? '통로 끝 (VPN)' : '통로 끝 (안 씀)', { fade: layer !== 2, c: layer === 2 ? G : '' });
+    g += house(660, 90, 110, 200, '🌐 목적지') + T(715, 128, '(naver)', { c: M, s: 10 });
+    g += person(372, 194, 'var(--spy)', { spy: true }) + T(372, 268, '👀 길에 선 사람', { c: M, s: 10 });
+    if (layer === 0) {
+      g += ln('M100 240 C 160 200, 220 190, 252 188', M, 1.5, '3 3') + postcard(254, 160);
+      g += ln('M332 182 H660', M, 2, '5 4') + postcard(676, 170) + T(715, 230, '그냥 읽음', { c: M, s: 10 });
+      g += bubble(200, 12, 300, ['📮 받는 곳 naver, 내용 아이디 yw…', '다 보인다~ 😏'], 372, 134, R);
+      g += badge(20, 96, '잠금 없음', R);
+    } else if (layer === 1) {
+      g += ln('M100 240 C 160 200, 220 190, 252 188', H, 1.5, '3 3') + envelope(254, 160);
+      g += ln('M332 182 H660', H, 2.5) + envelope(676, 182, '받는 곳: naver', { open: true }) + key(690, 248, H) + T(712, 252, '봉투 열쇠', { c: H, s: 10, a: 'start' });
+      g += bubble(200, 12, 300, ['📩 naver 가는구나.', '내용은 봉해서 몰라'], 372, 134);
+      g += badge(20, 96, '🔒 봉투', H);
     } else {
-      const tEnd = end === 'co' ? ' L600 262' : ' L587 244';
-      g += tube('M88 252 C 120 215, 150 175, 166 172 C 200 172, 212 209, 240 209 H556' + tEnd);
-      g += lockbox(366, 186);
-      g += T(395, 256, '↑ 길만 빌려줌 · 상자만 나름', { c: M, s: 10 });
-      g += bubble(14, 10, 270, ['🔒 상자만 보이네…', '어디 가는지, 뭐가 들었는지 몰라 🤷'], 196, 240);
-      if (end === 'co') {
-        g += openbox(584, 262) + laptop(650, 284, { ghost: true }) + T(668, 296, '내 노트북 (처럼)', { s: 10, c: G });
-        g += ln('M682 268 C 700 250, 712 230, 714 214', G, 2.5);
-        g += bubble(560, 14, 206, ['사내 서버: 회사 안 사람이네', '들어와 ✓'], 714, 150, G);
-      } else {
-        g += openbox(563, 248) + ln('M618 175 C 640 175, 660 210, 684 214', G, 2.5);
-        g += bubble(540, 14, 230, ['일본에서 왔네? 어서 와 ✓', '(내 집 주소는 안 보임)'], 708, 86, G);
-      }
+      g += tube('M96 238 C 150 205, 180 208, 200 208 H574 L590 166');
+      g += bag(250, 150) + T(280, 132, '겉면: "통로 끝으로"', { c: G, s: 10 });
+      g += bag(570, 222, { open: true }) + T(600, 280, '가방 열쇠 🔑', { c: G, s: 10 });
+      g += ln('M634 143 C 650 143, 660 170, 676 176', H, 2.5) + envelope(676, 182, '받는 곳: naver', { open: true }) + key(690, 248, H) + T(712, 252, '봉투 열쇠', { c: H, s: 10, a: 'start' });
+      g += bubble(200, 12, 300, ['💼 가방이네? 🤷', '어디 가는지도, 내용도 몰라'], 372, 134, G);
+      g += badge(20, 96, '봉투 + 가방', G);
     }
-    $('live').innerHTML = g;
-    $('say').innerHTML = SAY[(vpn ? 'on' : 'off') + '-' + end];
+    $('s1').innerHTML = g;
+    $('say1').innerHTML = SAY1[layer];
   }
-  $('vOff').addEventListener('click', () => { vpn = false; draw(); });
-  $('vOn').addEventListener('click', () => { vpn = true; draw(); });
-  $('eCo').addEventListener('click', () => { end = 'co'; draw(); });
-  $('eJp').addEventListener('click', () => { end = 'jp'; draw(); });
-  draw();
+  [0, 1, 2].forEach((i) => $('l' + i).addEventListener('click', () => { layer = i; draw1(); }));
+  draw1();
+
+  // ── 1+. 겉 주소 · 속 주소 (780 × 230) ──
+  (() => {
+    let g = '';
+    // 왼쪽: 크게 그린 가방 단면 — 겉 송장 + 안의 봉투
+    g += `<path d="M86 40 V26 H174 V40" fill="none" stroke="var(--text)" stroke-width="4"/><rect x="20" y="40" width="220" height="170" rx="10" fill="var(--bag)" stroke="var(--text)" stroke-width="2"/>`;
+    g += `<rect x="34" y="52" width="192" height="30" rx="3" fill="var(--paper)" stroke="var(--ok)" stroke-width="2"/><text x="130" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">송장: 받는 곳 = 통로 끝</text>`;
+    g += `<rect x="40" y="96" width="180" height="100" rx="6" fill="none" stroke="var(--card)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    g += envelope(91, 120, '받는 곳: naver');
+    g += T(130, 188, '가방 안 (길에선 안 보임)', { c: 'var(--paper)', s: 10, w: 500 }).replace('stroke:var(--sea)', 'stroke:var(--bag)');
+    g += T(252, 72, '← 겉 주소', { c: G, a: 'start', s: 12 }) + T(252, 146, '← 속 주소', { c: H, a: 'start', s: 12 });
+    // 오른쪽: 배달 순서 ①②③
+    g += road(330, 770, 206);
+    g += person(370, 200, 'var(--spy)', { spy: true }) + bubble(326, 8, 150, ['송장 보고', '통로 끝으로 →'], 370, 140);
+    g += bag(400, 152) + T(430, 136, '①', { c: G, s: 13 });
+    g += ln('M462 172 C 485 172, 490 119, 510 119', G, 2.5) + server(510, 96, 60, '');
+    g += T(540, 90, '② 통로 끝', { c: G, s: 12 }) + bag(510, 160, { open: true });
+    g += bubble(486, 8, 160, ['가방 열고 봉투 주소', '보고 naver 로 →'], 540, 76, G);
+    g += ln('M570 119 H670', H, 2.5) + envelope(582, 98, 'naver', { open: true });
+    g += `<rect x="670" y="70" width="100" height="130" fill="var(--room)" stroke="var(--wall)" stroke-width="3"/>` + T(720, 92, '🌐 naver', { s: 12 });
+    g += T(720, 60, '③', { c: H, s: 13 }) + `<rect x="678" y="120" width="84" height="36" rx="2" fill="var(--paper)" stroke="var(--text)"/><text x="720" y="143" text-anchor="middle" font-size="10" fill="var(--text)">봉투 열어 읽음</text>`;
+    $('s3').innerHTML = g;
+  })();
+
+  // ── 3. 어디에 달렸나 (780 × 250) ──
+  let where = 0;
+  const SAY2 = [
+    '<b>① 사람 한 명이 회사로</b>: 내 노트북에 깐 <b>VPN 프로그램</b>이 잠그고, 회사 <b>공유기의 VPN 기능</b>(또는 VPN 장비)이 연다. 집에서 회사 VPN 켜는 게 이것. ipTIME 같은 공유기에도 "VPN 서버" 메뉴가 있는 경우가 많다.',
+    '<b>② 건물끼리 통째로</b>: 배의 <b>라우터</b>가 나가는 길목에서 잠그고, 관제실 <b>라우터</b>가 연다. 그래서 안쪽의 PC · 센서 · 레이더에는 VPN 프로그램이 <b>없다</b>. 우리 배 구성도가 이 모양으로 보인다(여는 장비는 확인할 것).',
+    '<b>③ 일반 VPN 앱</b>: 폰 · PC 의 <b>앱</b>이 잠그고, <b>VPN 회사 서버</b>가 연다. 게임 서버는 그 서버 나라에서 온 것으로 본다. 공유기는 상관없다.',
+  ];
+  function draw2() {
+    ['w0', 'w1', 'w2'].forEach((id, i) => $(id).setAttribute('aria-pressed', i === where));
+    let g = `<path d="M0 240 H780" stroke="var(--wall)" stroke-width="2"/>` + road(200, 560, 170) + T(380, 206, where === 1 ? '남의 길 (LTE · 스타링크)' : '남의 길 (카페 · 통신사)', { c: M });
+    if (where === 0) {
+      g += cafe(10, 70, 190, 170) + person(46, 240, 'var(--sleeve)') + laptop(80, 206);
+      g += tube('M110 196 C 160 180, 180 178, 200 178 H566');
+      g += badge(64, 148, '🔒 VPN 프로그램', G);
+      g += house(560, 70, 210, 170, '🏢 회사') + router(566, 167, { c: G }) + badge(570, 140, '🔓 공유기', G);
+      g += server(690, 150, 50, '사내 서버') + ln('M618 178 C 650 178, 660 173, 690 173', 'var(--text)', 2);
+    } else if (where === 1) {
+      g += house(10, 70, 190, 170, '🚤 배');
+      g += box(24, 104, 48, 24, 'GPS') + box(24, 140, 48, 24, '레이더') + box(24, 176, 48, 24, 'PC');
+      g += ln('M72 116 H96 M72 152 H96 M72 188 H96 M96 116 V188 M96 178 H138', 'var(--text)', 1.5);
+      g += router(138, 167, { c: G }) + badge(118, 140, '🔒 라우터', G);
+      g += T(105, 226, '안쪽 기계: 프로그램 없음', { c: M, s: 10 });
+      g += tube('M190 178 H582');
+      g += house(570, 70, 200, 170, '🏢 관제실') + router(576, 167, { c: G }) + badge(580, 140, '🔓 라우터', G);
+      g += box(682, 120, 72, 26, '관제 PC') + box(682, 176, 72, 26, '관제 PC') + ln('M628 178 C 655 178, 655 133, 682 133 M628 178 C 655 178, 660 189, 682 189', 'var(--text)', 1.5);
+      g += T(670, 226, '(여는 장비는 확인할 것)', { c: 'var(--accent2)', s: 10 });
+    } else {
+      g += cafe(10, 70, 190, 170, '📱 어디서든') + person(46, 240, 'var(--sleeve)') + phone(80, 214);
+      g += tube('M100 196 C 160 180, 180 178, 200 178 H530');
+      g += badge(64, 148, '🔒 VPN 앱', G);
+      g += server(524, 124, 70, 'VPN 회사 (일본)', { c: G }) + badge(530, 108, '🔓 서버', G);
+      g += house(640, 80, 130, 160, '🎮 게임 서버') + server(676, 150, 60, '') + ln('M594 147 C 620 147, 646 172, 676 172', H, 2.5);
+      g += bubble(600, 4, 170, ['일본에서 왔네?'], 704, 56, G);
+    }
+    $('s2').innerHTML = g;
+    $('say2').innerHTML = SAY2[where];
+  }
+  [0, 1, 2].forEach((i) => $('w' + i).addEventListener('click', () => { where = i; draw2(); }));
+  draw2();
 </script>
 </body>
 </html>
