@@ -119,6 +119,13 @@
     <li>그리고 관제실이 배 안 기계를 <b>안쪽 번호(192.168.0.○)</b>로 부를 수 있는 것도 이 VPN 의 ② 역할 덕분이다.</li>
   </ul>
 
+  <p style="margin-top:22px"><b>배 라우터는 집 공유기와 뭐가 다른가</b> — 길을 나누는 기본 일은 같다. 거기에 <b>잠그기 · 줄 둘 · 문지기</b>가 더 붙고, 몸이 배에 맞게 튼튼하다.</p>
+  <div class="card">
+    <div class="fig"><svg viewBox="0 0 780 360" role="img" aria-labelledby="t6 d6"><title id="t6">집 · 카페 공유기와 배 VPN 라우터 비교</title><desc id="d6">왼쪽 집 · 카페 공유기는 플라스틱 몸에 안테나, 인터넷 줄 하나와 랜 포트 넷. 하는 일은 길 나누기, 번호 나눠 주기, 와이파이. 오른쪽 배 VPN 라우터는 쇠 몸에 랙 귀, 랜 포트 여럿과 광 포트, 배 전기 단자, 인터넷 줄 둘(LTE · 스타링크). 하는 일은 길 나누기와 번호 나눠 주기는 같고, VPN 가방 잠그고 풀기, 줄 둘 갈아타기, 문지기(방화벽)가 더 있다.</desc><g id="g6"></g></svg></div>
+    <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
+  </div>
+  <p class="sub" style="color:var(--muted);font-size:14px">흔한 모양으로 그린 그림이다. 우리 배 라우터의 실제 모델 · 포트 수 · 줄 갈아타기 설정은 자료에 없다.</p>
+
   <h2>6. 정리</h2>
   <table>
     <tr><th>질문</th><th>답</th></tr>
@@ -152,9 +159,12 @@
     else g += `<circle cx="${x - 3}" cy="${y - 49}" r="1.3" fill="#111"/><circle cx="${x + 3}" cy="${y - 49}" r="1.3" fill="#111"/><path d="M${x - 3} ${y - 44} Q${x} ${y - 42} ${x + 3} ${y - 44}" stroke="#111" fill="none"/>`;
     return g + '</g>';
   };
-  const laptop = (x, y) => `<rect x="${x}" y="${y - 22}" width="32" height="20" rx="2" fill="var(--card)" stroke="var(--text)" stroke-width="1.5"/><rect x="${x - 4}" y="${y - 2}" width="40" height="4" rx="1" fill="var(--text)"/>`;
-  const router = (x, y, c) => `<path d="M${x + 12} ${y} V${y - 12} M${x + 40} ${y} V${y - 12}" stroke="var(--text)" stroke-width="2"/>${rect(x, y, 52, 22, { r: 4, c: c || 'var(--accent2)', w: c ? 3 : 2 })}<circle cx="${x + 10}" cy="${y + 11}" r="2" fill="var(--ok)"/><circle cx="${x + 18}" cy="${y + 11}" r="2" fill="var(--ok)"/>`;
-  const server = (x, y, w, label, c) => `${rect(x, y, w, 44, { r: 4, c: c || 'var(--text)', w: c ? 2.5 : 1.5 })}${[11, 22, 33].map((d) => `<path d="M${x + 6} ${y + d} H${x + w - 14}" stroke="var(--muted)"/><circle cx="${x + w - 8}" cy="${y + d}" r="2" fill="var(--ok)"/>`).join('')}${label ? T(x + w / 2, y + 58, label, { s: 10 }) : ''}`;
+  // 노트북 — 테두리 있는 화면 + 키보드 판 (흔한 실제 모양)
+  const laptop = (x, y) => `<rect x="${x - 1}" y="${y - 24}" width="34" height="22" rx="2.5" fill="var(--text)"/><rect x="${x + 2}" y="${y - 21}" width="28" height="16" rx="1" fill="var(--card)"/><path d="M${x + 5} ${y - 17} H${x + 20} M${x + 5} ${y - 13} H${x + 25} M${x + 5} ${y - 9} H${x + 16}" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round"/><path d="M${x - 5} ${y - 2} H${x + 37} L${x + 40} ${y + 3} H${x - 8} Z" fill="var(--text)"/><path d="M${x + 11} ${y + 1} H${x + 21}" stroke="var(--sea)" stroke-width="1.2" stroke-linecap="round"/>`;
+  // 공유기 — 뒤쪽 안테나 둘(바깥으로 기욺) · 앞판 LED 줄(전원 · 인터넷 · 와이파이 · LAN) · 받침 (흔한 실제 모양)
+  const router = (x, y, c) => `<path d="M${x + 8} ${y + 4} L${x + 3} ${y - 14} M${x + 44} ${y + 4} L${x + 49} ${y - 14}" stroke="var(--text)" stroke-width="3.2" stroke-linecap="round"/>${rect(x, y, 52, 22, { r: 5, c: c || 'var(--accent2)', w: c ? 3 : 2 })}<path d="M${x + 4} ${y + 15.5} H${x + 48}" stroke="var(--muted)" stroke-width="1" opacity=".55"/>${['var(--ok)', 'var(--ok)', 'var(--ok)', 'var(--ok)', 'var(--muted)', 'var(--muted)'].map((f, i) => `<circle cx="${x + 9 + i * 6.8}" cy="${y + 9}" r="1.8" fill="${f}"/>`).join('')}<rect x="${x + 6}" y="${y + 22}" width="6" height="2.5" rx="1" fill="var(--text)"/><rect x="${x + 40}" y="${y + 22}" width="6" height="2.5" rx="1" fill="var(--text)"/>`;
+  // 서버 — 랙 틀(양옆 나사 구멍 레일) 안에 1U 서버 셋 · 칸마다 디스크 칸과 불 (흔한 실제 모양)
+  const server = (x, y, w, label, c) => `${rect(x, y, w, 44, { r: 3, c: c || 'var(--text)', w: c ? 2.5 : 1.5 })}${[x + 3.5, x + w - 3.5].map((rx) => [8, 22, 36].map((d) => `<circle cx="${rx}" cy="${y + d}" r="1" fill="var(--muted)"/>`).join('')).join('')}${[4, 17, 30].map((d) => `<rect x="${x + 7}" y="${y + d}" width="${w - 14}" height="10" rx="1.5" fill="var(--sea)" stroke="var(--muted)" stroke-width="1"/>${Array.from({ length: Math.max(2, Math.floor((w - 26) / 7)) }, (_, i) => `<rect x="${x + 10 + i * 7}" y="${y + d + 2.5}" width="5" height="5" rx="1" fill="none" stroke="var(--muted)" stroke-width=".9"/>`).join('')}<circle cx="${x + w - 11}" cy="${y + d + 5}" r="1.8" fill="var(--ok)"/>`).join('')}${label ? T(x + w / 2, y + 58, label, { s: 10 }) : ''}`;
   const house = (x, y, w, h, label) => `<path d="M${x - 8} ${y} L${x + w / 2} ${y - 26} L${x + w + 8} ${y}" fill="none" stroke="var(--wall)" stroke-width="4" stroke-linejoin="round"/>${rect(x, y, w, h, { r: 0, f: 'var(--room)', c: 'var(--wall)', w: 3 })}${T(x + 8, y + 17, label, { a: 'start', s: 12, bg: 'var(--room)' })}`;
   const road = (x1, x2, y) => `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="14" fill="var(--road)"/><path d="M${x1} ${y + 7} H${x2}" stroke="var(--card)" stroke-width="2" stroke-dasharray="10 8"/>`;
   const waves = (x, y, rs, c = 'var(--muted)', op = 1) => rs.map((r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 5" opacity="${op}"/>`).join('');
@@ -342,6 +352,41 @@
     g += ln('M622 161 C 650 161, 650 115, 680 115 M622 161 C 650 161, 655 175, 680 175', 'var(--text)', 1.5);
     g += T(395, 30, 'VPN 은 라우터 두 대에만 — 센서 · PC 에는 안 깐다', { s: 12 });
     $('g5').innerHTML = g;
+  })();
+
+  // ── 5-2. 집 공유기 ↔ 배 VPN 라우터 (780 × 360) — 흔한 모양, 실제 모델 아님 ──
+  (() => {
+    const port = (x, y, f, w = 14) => `<rect x="${x}" y="${y}" width="${w}" height="12" rx="1.5" fill="${f}" stroke="var(--text)" stroke-width="1"/><rect x="${x + w / 2 - 3}" y="${y + 8}" width="6" height="4" fill="var(--text)" opacity=".55"/>`;
+    const job = (x, y, t, c, tag = '') => rect(x, y - 15, 340, 22, { r: 11, c, w: 1.5 }) + T(x + 12, y + 1, t, { a: 'start', s: 11, c, bg: 'var(--card)' }) + (tag ? T(x + 330, y + 1, tag, { a: 'end', s: 10, w: 500, c, bg: 'var(--card)' }) : '');
+    let g = rect(14, 14, 368, 332, { r: 10, f: 'none', c: 'var(--line)', dash: '5 4' }) + rect(398, 14, 368, 332, { r: 10, f: 'none', c: G, dash: '5 4' });
+
+    // 왼쪽 — 집 · 카페 공유기: 플라스틱 몸 · 안테나 셋 · 앞 LED · 뒤판(인터넷 1 + 랜 4)
+    g += T(198, 40, '🏠 집 · 카페 공유기', { s: 14 });
+    g += ln('M140 94 L126 52 M198 92 V48 M256 94 L270 52', 'var(--text)', 5);
+    g += rect(110, 90, 176, 46, { r: 14, f: 'var(--paper)', c: B, w: 2 });
+    g += ['전원', '인터넷', '와이파이', 'LAN'].map((t, i) => `<circle cx="${140 + i * 39}" cy="104" r="3.2" fill="${G}"/>` + T(140 + i * 39, 126, t, { s: 9, w: 500, bg: 'var(--paper)' })).join('');
+    g += T(114, 166, '뒤판', { a: 'end', s: 10, c: M }) + rect(120, 148, 156, 28, { r: 5, f: 'var(--paper)', c: B });
+    g += port(130, 156, H) + [0, 1, 2, 3].map((i) => port(166 + i * 24, 156, 'var(--gold)')).join('');
+    g += T(137, 192, '인터넷 줄 1', { s: 9.5, c: H }) + T(214, 192, 'LAN 1 ~ 4', { s: 9.5, c: 'var(--gold)' });
+    g += job(28, 230, '🔀 길 나누기 (집 안 ↔ 인터넷)', 'var(--text)') + job(28, 258, '🔢 번호 나눠 주기 (192.168.○)', 'var(--text)') + job(28, 286, '📶 와이파이', 'var(--text)');
+    g += T(198, 326, 'VPN · 줄 둘은 보통 없고, 문지기는 단순하다', { s: 10.5, c: M, w: 500 });
+
+    // 오른쪽 — 배 VPN 라우터: 쇠 몸 · 랙 귀 · 랜 여럿 + 광 · 콘솔 · DC 단자 · 인터넷 줄 둘
+    g += T(582, 40, '🚤 배 VPN 라우터 (흔한 기업용 모양)', { s: 14 });
+    g += ln('M468 90 V72 M696 90 V72', 'var(--text)', 2) + T(468, 66, '📡 LTE', { s: 10.5 }) + T(696, 66, '🛰 스타링크', { s: 10.5 }) + chip(582, 68, '🔒 VPN', G);
+    g += rect(408, 88, 16, 50, { r: 2, f: 'var(--wall)', c: 'var(--text)', w: 1 }) + rect(740, 88, 16, 50, { r: 2, f: 'var(--wall)', c: 'var(--text)', w: 1 });
+    g += [416, 748].map((x) => `<circle cx="${x}" cy="97" r="2.6" fill="var(--sea)"/><circle cx="${x}" cy="129" r="2.6" fill="var(--sea)"/>`).join('');
+    g += rect(422, 90, 320, 46, { r: 3, f: 'var(--road)', c: 'var(--text)', w: 2.5 });
+    g += Array.from({ length: 8 }, (_, i) => port(432 + i * 18, 102, 'var(--gold)')).join('') + T(495, 129, 'LAN 1 ~ 8', { s: 9, bg: 'var(--road)' });
+    g += port(584, 102, M, 22) + T(595, 129, '광(SFP)', { s: 9, bg: 'var(--road)' });
+    g += port(620, 102, 'var(--sea)') + T(627, 129, '콘솔', { s: 9, bg: 'var(--road)' });
+    g += rect(670, 100, 40, 16, { r: 2, f: 'var(--card)', c: 'var(--text)', w: 1 }) + `<circle cx="682" cy="108" r="3" fill="${R}"/><circle cx="698" cy="108" r="3" fill="var(--text)"/>` + T(690, 129, '배 전기(DC)', { s: 9, bg: 'var(--road)' });
+    g += `<circle cx="725" cy="104" r="2.6" fill="${G}"/><circle cx="725" cy="114" r="2.6" fill="${G}"/>`;
+    g += T(582, 162, '쇠 몸 · 랙에 나사로 고정 · 안테나 없는 것이 흔함', { s: 10.5, c: M, w: 500 });
+    g += T(582, 182, '인터넷 줄 둘 · 랜 여럿 · 배 전기로 켜짐', { s: 10.5, c: M, w: 500 });
+    g += job(412, 214, '🔀 길 나누기', 'var(--text)', '같음') + job(412, 240, '🔢 번호 나눠 주기', 'var(--text)', '같음');
+    g += job(412, 266, '🔒 VPN 가방 잠그기 · 풀기', G, '더 있음') + job(412, 292, '🔁 줄 둘 — 하나 끊기면 갈아타기', G, '더 있음') + job(412, 318, '🚧 문지기 — 들어올 곳만 열기 (방화벽)', G, '더 있음');
+    $('g6').innerHTML = g;
   })();
 </script>
 </body>
