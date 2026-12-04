@@ -122,7 +122,17 @@
     <p class="real">진짜 이름: <span>VPN 전용 우편함 = 가상 랜카드</span><span>비서 = VPN 프로그램</span><span>와이파이 우편함 = 무선 랜카드</span></p>
   </div>
 
-  <h2>6. 정리</h2>
+  <h2>6. 멀리 있는데 왜 같은 망처럼 돼?</h2>
+  <p>05 의 VPN 두 번째 일 — <b>같은 망처럼</b>. 관제실 PC 는 바다 위 배 안 기계를 <b>안쪽 번호(내선)</b>로 그냥 부른다. 멀리 있다는 걸 모르게 해 주는 건 세 부품이다: <b>길 안내표</b> · <b>VPN 우편함과 비서</b>(5번) · <b>겉 송장</b>(4번).</p>
+  <div class="card">
+    <div class="fig"><svg viewBox="0 0 780 280" role="img" aria-labelledby="t6 d6"><title id="t6">관제실에서 배 안 센서 서버를 안쪽 번호로 부르기</title><desc id="d6">1 관제 PC 가 받는 곳 192.168.0.13(배 안 센서 서버) 송장을 붙여 그냥 보낸다. 2 관제실 라우터의 길 안내표에 192.168.0.○ 은 VPN 우편함으로 라고 적혀 있다. 3 비서가 택배를 통째로 잠그고 겉 송장(받는 곳: 배 라우터 바깥 주소)을 붙여 남의 길로 보낸다. 4 배 라우터가 겉 송장을 떼고 열어 원래 택배를 꺼낸다. 5 원래 송장대로 배 안 랜선으로 센서 서버에 간다. 센서 서버는 같은 사무실에서 온 줄 안다.</desc><g id="g6"></g></svg></div>
+    <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
+    <div class="buttons"><span class="cap">단계</span><button id="v0" aria-pressed="true">1 그냥 보냄</button><button id="v1" aria-pressed="false">2 길 안내표</button><button id="v2" aria-pressed="false">3 겉 송장 붙이기</button><button id="v3" aria-pressed="false">4 겉 송장 떼기</button><button id="v4" aria-pressed="false">5 내선 도착</button></div>
+    <p class="say" id="say6"></p>
+    <p class="real">진짜 이름: <span>안쪽 번호(내선) = 사설 IP</span><span>길 안내표 = 라우팅 표</span><span>VPN 우편함 = 가상 랜카드 · 터널</span><span>겉 송장 = 캡슐화</span></p>
+  </div>
+
+  <h2>7. 정리</h2>
   <table>
     <tr><th>질문</th><th>쉬운 말</th><th>진짜 이름</th></tr>
     <tr><td>데이터는 어떤 모양?</td><td>송장 붙은 택배</td><td>패킷 · 헤더</td></tr>
@@ -130,12 +140,13 @@
     <tr><td>열쇠는 어떻게 나눠?</td><td>물감 섞기 — 섞은 건 못 나눈다</td><td>키 교환</td></tr>
     <tr><td>VPN 가방은?</td><td>택배째 잠그고 새 송장</td><td>캡슐화 · 터널</td></tr>
     <tr><td>언제 잠겨?</td><td>노트북 안 VPN 우편함 → 비서 → 와이파이</td><td>가상 랜카드</td></tr>
+    <tr><td>왜 같은 망처럼?</td><td>길 안내표가 내선 번호를 VPN 우편함으로 → 겉 송장 → 끝에서 떼고 내선으로</td><td>라우팅 표 · 터널</td></tr>
   </table>
 
   <div class="check"><b>그림을 위해 단순하게 한 것</b>
     <br>· 글자 밀기는 설명용이다. 실제는 훨씬 복잡하게 섞고(AES · ChaCha20), 열쇠 가짓수가 2<sup>256</sup> 정도라 다 넣어 보는 건 불가능하다.
     <br>· 물감 섞기는 키 교환을 설명할 때 흔히 쓰는 비유다. 실제로는 "한쪽으로는 쉽고 거꾸로는 어려운" 수학 계산을 쓴다.
-    <br>· 주소(192.168.0.73 · 203.0.113.24)는 예시 값이다.
+    <br>· 주소(192.168.0.73 · 192.168.0.13 · 203.0.113.24)는 예시 값이다.
   </div>
   <p class="note">설명을 돕기 위한 단순한 그림이다. 그림 속 주소 · 숫자 · 글자는 그림용이다.</p>
 </main>
@@ -368,6 +379,64 @@
   }
   ['n0', 'n1'].forEach((id, i) => $(id).addEventListener('click', () => { n = i; draw5(); }));
   draw5();
+
+  // ── 6. 같은 망처럼 (780 × 280) — 관제실 → 남의 길 → 배. 주소는 예시 값 ──
+  let v = 0;
+  const INNER = ['받는 곳: 192.168.0.13', '(배 안 센서 서버 — 내선)', '보내는 곳: 관제 PC'];
+  const SAY6 = [
+    '<b>1</b> 관제 PC 는 <b>내선 번호 192.168.0.13</b>(배 안 센서 서버)을 송장에 적어 <b>그냥 보낸다</b>. 바다 건너인지 옆 책상인지 모른다 — 신경 쓸 필요도 없다.',
+    '<b>2</b> 관제실 라우터의 <b>길 안내표</b>를 본다. "192.168.0.○ 은 → 🧩 VPN 우편함" 한 줄이 있다. VPN 을 켤 때 이 줄이 생긴다. 그 밖의 번호는 평소처럼 인터넷으로.',
+    '<b>3</b> VPN 우편함의 <b>비서</b>가 택배를 <b>송장까지 통째로</b> 잠그고(4번), <b>겉 송장</b>을 붙인다: 받는 곳 = <b>배 라우터의 바깥 주소</b>. 남의 길(LTE · 스타링크)은 겉 송장만 보고 나른다.',
+    '<b>4</b> 배 라우터의 비서가 <b>겉 송장을 떼고</b> 같은 열쇠로 연다. 안에서 <b>원래 택배</b>가 나온다 — 송장은 여전히 "192.168.0.13".',
+    '<b>5</b> 원래 송장대로 <b>배 안 랜선</b>을 타고 센서 서버에 도착. 센서 서버가 보기엔 <b>같은 사무실 안에서 온 택배</b>다. 답장도 같은 길을 거꾸로 간다. 이것이 "같은 망처럼".',
+  ];
+  function draw6() {
+    press(['v0', 'v1', 'v2', 'v3', 'v4'], v);
+    const ring = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${A}" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+    const box = (x, y, lines) => rect(x, y, 150, 14 + lines.length * 14, { r: 3, f: 'var(--box)' }) + rect(x + 6, y + 5, 138, 4 + lines.length * 14, { r: 2, f: 'var(--label)', w: 1 }) + lines.map((t, i) => T(x + 75, y + 19 + i * 14, t, { s: 9.5, w: i ? 500 : 700, bg: 'var(--label)' })).join('');
+    // 관제실
+    let g = rect(10, 60, 240, 190, { r: 12, f: 'var(--room)', c: 'var(--wall)', w: 3 }) + T(24, 82, '🏢 관제실 — 우리 편', { a: 'start', s: 12, bg: 'var(--room)' });
+    g += rect(22, 150, 76, 40, {}) + T(60, 174, '🖥 관제 PC', { s: 10, bg: 'var(--card)' });
+    g += rect(108, 96, 132, 142, { c: B, w: 2 }) + T(174, 113, '관제실 라우터', { s: 10, bg: 'var(--card)' });
+    g += rect(116, 122, 116, 50, { r: 4, f: v === 1 ? 'var(--label)' : 'var(--card)', w: 1 }) + T(174, 136, '📋 길 안내표', { s: 9, bg: v === 1 ? 'var(--label)' : 'var(--card)' });
+    g += T(122, 151, '192.168.0.○ → 🧩', { a: 'start', s: 8.5, c: v === 1 ? 'var(--text)' : G, bg: v === 1 ? 'var(--label)' : 'var(--card)' }) + T(122, 165, '그 밖 → 🌐 인터넷', { a: 'start', s: 8.5, w: 500, c: M, bg: v === 1 ? 'var(--label)' : 'var(--card)' });
+    g += rect(116, 180, 116, 48, { r: 4, c: G, w: 2, dash: '5 4' }) + T(174, 199, '🧩 VPN 우편함', { s: 9, c: G, bg: 'var(--card)' }) + T(174, 216, '+ 🔐 비서', { s: 9, w: 500, c: G, bg: 'var(--card)' });
+    // 배
+    g += rect(530, 60, 240, 190, { r: 12, f: 'var(--room)', c: 'var(--wall)', w: 3 }) + T(544, 82, '🚤 배 — 우리 편', { a: 'start', s: 12, bg: 'var(--room)' });
+    g += rect(540, 96, 132, 142, { c: B, w: 2 }) + T(606, 113, '배 라우터', { s: 10, bg: 'var(--card)' });
+    g += rect(548, 122, 116, 48, { r: 4, c: G, w: 2, dash: '5 4' }) + T(606, 141, '🧩 VPN 우편함', { s: 9, c: G, bg: 'var(--card)' }) + T(606, 158, '+ 🔐 비서', { s: 9, w: 500, c: G, bg: 'var(--card)' });
+    g += T(606, 196, '배 안 랜선 →', { s: 9, w: 500, c: M, bg: 'var(--card)' });
+    g += server(686, 120, 70, '') + T(721, 182, '센서 서버', { s: 10, bg: 'var(--room)' }) + T(721, 197, '192.168.0.13', { s: 9, w: 500, c: M, bg: 'var(--room)' });
+    // 남의 길
+    g += road(250, 530, 226) + T(390, 262, '남의 길: LTE · 스타링크 · 인터넷', { s: 10, c: M });
+    g += ln('M240 205 C 262 205, 262 232, 280 233 M500 233 C 518 232, 518 146, 540 146', v >= 2 && v <= 3 ? G : 'var(--line)', 2.5, v >= 2 && v <= 3 ? '' : '5 5');
+
+    if (v === 0) {
+      g += T(390, 34, '① 관제 PC 는 내선 번호로 그냥 보낸다', { s: 13 });
+      g += box(300, 70, INNER) + arrow(98, 170, 108, 170, A) + ring(60, 170, 46);
+    } else if (v === 1) {
+      g += T(390, 34, '② 길 안내표: 192.168.0.○ → VPN 우편함', { s: 13 });
+      g += box(300, 70, INNER) + ring(174, 147, 34) + ln('M232 151 C 250 151, 250 204, 234 204', A, 2.5) + `<path d="M240 198 L233 204 L241 209" fill="none" stroke="${A}" stroke-width="2.5"/>`;
+      g += T(390, 150, '내선 번호면 → 🧩 로 빠진다', { s: 11, c: A });
+    } else if (v === 2) {
+      g += T(390, 34, '③ 비서: 통째로 잠그고 겉 송장', { s: 13 });
+      g += safe(305, 120, 170, 86) + rect(315, 74, 160, 36, { r: 2, f: 'var(--label)', c: G, w: 2.5 }) + T(395, 89, '겉 송장: 배 라우터', { s: 10, bg: 'var(--label)' }) + T(395, 103, '(바깥 주소)', { s: 9, w: 500, bg: 'var(--label)' });
+      g += rect(318, 150, 110, 40, { r: 2, f: 'var(--scr)', c: H, w: 1.2 }) + `<text x="373" y="174" text-anchor="middle" font-size="10" fill="var(--text)" font-family="Consolas, monospace">Zp9#vQ!m2@k</text>`;
+    } else if (v === 3) {
+      g += T(390, 34, '④ 배 라우터: 겉 송장 떼고 열기', { s: 13 });
+      g += rect(275, 64, 110, 26, { r: 2, f: 'var(--label)', op: .35 }) + T(330, 81, '✂ 겉 송장 뗌', { s: 10, c: M });
+      g += safe(270, 110, 110, 80, { open: true }) + arrow(386, 150, 404, 150, G) + T(395, 136, '🔑', { s: 12 });
+      g += box(368, 160, INNER) + ring(606, 146, 44);
+    } else {
+      g += T(390, 34, '⑤ 원래 송장대로 → 센서 서버', { s: 13 });
+      g += arrow(664, 190, 690, 168, A) + ring(721, 150, 50);
+      g += bubble(286, 64, 230, ['"같은 사무실에서 왔네"', '멀리서 온 줄 모른다'], 686, 132);
+      g += box(320, 150, INNER);
+    }
+    $('g6').innerHTML = g; $('say6').innerHTML = SAY6[v];
+  }
+  ['v0', 'v1', 'v2', 'v3', 'v4'].forEach((id, i) => $(id).addEventListener('click', () => { v = i; draw6(); }));
+  draw6();
 </script>
 </body>
 </html>
