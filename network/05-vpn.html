@@ -99,6 +99,14 @@
   </div>
   <p class="biz"><b>회사로 말하면</b> — 금고 가방을 열려면 <b>출장 직원</b>과 <b>본사 우편실</b> 둘 다 같은 금고 열쇠가 있어야 한다. 서류를 최종으로 받는 <b>부서 방</b>은 금고 열쇠가 없어도 된다 — 우편실이 꺼내서 넘겨주니까.</p>
 
+  <p style="margin-top:22px"><b>잠금은 두 겹이다</b> — 겉은 <b>VPN 상자</b>, 속은 <b>https 봉투</b>. 통로 끝은 겉 상자만 연다. 봉투는 받는 곳(naver)만 연다.</p>
+  <div class="card">
+    <div class="fig"><svg viewBox="0 0 780 250" role="img" aria-labelledby="t7 d7"><title id="t7">두 겹 상자: VPN 상자 안에 https 봉투</title><desc id="d7">내 데이터를 https 봉투에 넣고, 그 봉투를 VPN 상자에 넣는다. 남의 길에서는 상자 겉만 보인다. 통로 끝은 VPN 상자를 열지만 봉투 속은 못 보고 받는 곳만 본다. naver 가 봉투를 열어 데이터를 본다.</desc><g id="g7"></g></svg></div>
+    <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
+    <div class="buttons"><span class="cap">어디서 보나</span><button id="K0" aria-pressed="true">📱 싸기</button><button id="K1" aria-pressed="false">🛣 남의 길</button><button id="K2" aria-pressed="false">🏢 통로 끝</button><button id="K3" aria-pressed="false">🌐 naver</button></div>
+    <p class="say" id="say7"></p>
+  </div>
+
   <h2>4. VPN 이 하는 일은 두 가지</h2>
   <div class="card">
     <div class="fig"><svg viewBox="0 0 780 210" role="img" aria-labelledby="t4 d4"><title id="t4">VPN 의 두 역할: 숨기기와 같은 망처럼</title><desc id="d4">숨기기: 남의 길에서 가방만 보인다. 같은 망처럼: 통로 끝 회사가 사원증 번호 10.8.0.2 를 주어 회사 안 사람처럼 사내 서버와 이야기한다.</desc><g id="g4"></g></svg></div>
@@ -353,6 +361,41 @@
     g += T(395, 30, 'VPN 은 라우터 두 대에만 — 센서 · PC 에는 안 깐다', { s: 12 });
     $('g5').innerHTML = g;
   })();
+
+  // ── 3-2. 두 겹 상자 (780 × 250) — 겉 VPN 상자 · 속 https 봉투 · 데이터 ──
+  let K = 0;
+  const SAY7 = [
+    '<b>싸기</b>: 노트북 안에서 데이터를 <b>https 봉투</b>에 넣고(크롬), 그 봉투를 <b>VPN 상자</b>에 넣어 잠근다(VPN 앱). 두 겹.',
+    '<b>남의 길</b>(카페 와이파이 · 통신사): <b>상자 겉만</b> 보인다. 어디로 가는지도, 안에 봉투가 있는지도 모른다.',
+    '<b>통로 끝</b>: 같은 열쇠로 <b>VPN 상자를 연다</b>. 봉투에 적힌 <b>받는 곳(naver)</b>은 보이지만, 봉투 속 내용은 못 본다. 봉투째 내보낸다.',
+    '<b>naver</b>: 자기 열쇠로 <b>봉투를 열어</b> 데이터를 본다. VPN 은 몰라도 된다 — 상자는 이미 통로 끝에서 벗겨졌다.',
+  ];
+  const draw7 = () => {
+    const op = [[1, 1, 1], [1, 0.12, 0.12], [0.3, 1, 0.12], [0.1, 0.3, 1]][K];
+    const bagC = K >= 2 ? 'var(--muted)' : 'var(--text)';
+    let g = `<g opacity="${op[0]}"><path d="M120 64 V50 H190 V64" fill="none" stroke="${bagC}" stroke-width="3"/>` + rect(30, 64, 250, 172, { r: 10, f: 'var(--bag)', c: bagC, w: 2, dash: K >= 2 ? '6 5' : '' });
+    g += T(155, 86, K >= 2 ? '🔓 VPN 상자 — 열림' : '🔒 VPN 상자', { s: 12, c: '#fff', bg: 'var(--bag)' }) + T(155, 102, '통로 끝이 엶', { s: 9.5, w: 500, c: '#fff', bg: 'var(--bag)' }) + '</g>';
+    g += `<g opacity="${op[1]}">` + rect(55, 112, 200, 112, { r: 4, f: 'var(--env)', c: H, w: 2 }) + ln(K === 3 ? 'M55 112 L155 90 L255 112' : 'M55 112 L155 150 L255 112', H, 1.5);
+    g += rect(62, 118, 84, 17, { r: 3, f: 'var(--card)', c: H, w: 1 }) + T(104, 130, '받는 곳: naver', { s: 9, c: H, bg: 'var(--card)' }) + T(155, 216, '📩 https 봉투 — naver 만 엶', { s: 10, c: H, bg: 'var(--env)' }) + '</g>';
+    g += `<g opacity="${op[2]}">` + rect(100, 152, 110, 46, { r: 3, f: 'var(--paper)' }) + T(155, 171, '📄 내 데이터', { s: 11, bg: 'var(--paper)' }) + T(155, 189, '아이디 yw…', { s: 9.5, w: 500, bg: 'var(--paper)' }) + '</g>';
+    if (K === 1) g += T(155, 178, '밖에선 상자 겉만', { s: 13, c: '#fff', bg: 'var(--bag)' });
+    if (K === 2) g += T(155, 178, '봉투 속은 못 봄', { s: 12, c: H, bg: 'var(--env)' });
+
+    // 오른쪽 — 길 위에서 보이는 것
+    g += road(330, 770, 160);
+    g += laptop(352, 150) + T(368, 192, '📱 내 노트북', { s: 10 }) + T(368, 206, 'VPN 앱 · 크롬', { s: 9, w: 500, c: M });
+    g += server(540, 104, 50, '') + T(565, 192, '🏢 통로 끝', { s: 10 }) + T(565, 206, 'VPN 엶', { s: 9, w: 500, c: M });
+    g += rect(704, 106, 50, 42, { r: 4, f: 'var(--card)' }) + T(729, 131, 'naver', { s: 10, bg: 'var(--card)' }) + T(729, 192, '🌐 naver', { s: 10 }) + T(729, 206, 'https 엶', { s: 9, w: 500, c: M });
+    g += mini(430, 118, 2) + T(455, 236, '상자만', { s: 10, c: G }) + mini(622, 118, 1) + T(645, 236, '받는 곳만', { s: 10, c: H }) + T(729, 236, '내용까지', { s: 10 });
+    g += T(550, 30, '길 위에서 보이는 것', { s: 12 });
+    const hx = [368, 455, 565, 729][K];
+    g += `<circle cx="${hx}" cy="${K === 1 ? 133 : 128}" r="${K === 1 ? 40 : 36}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"/>` + T(hx, 80, '▼ 지금', { s: 11, c: 'var(--accent)' });
+    $('g7').innerHTML = g;
+    $('say7').innerHTML = SAY7[K];
+    press(['K0', 'K1', 'K2', 'K3'], K);
+  };
+  ['K0', 'K1', 'K2', 'K3'].forEach((id, i) => $(id).addEventListener('click', () => { K = i; draw7(); }));
+  draw7();
 
   // ── 5-2. 집 공유기 ↔ 배 VPN 라우터 (780 × 360) — 흔한 모양, 실제 모델 아님 ──
   (() => {
